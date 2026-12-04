@@ -15,6 +15,7 @@ import SummaryStrip from './components/SummaryStrip';
 import { projects } from './data/projects';
 import { profile } from './data/profile';
 import { useLanguage } from './hooks/useLanguage';
+import { useScrollReveal } from './hooks/useScrollReveal';
 import { translations } from './i18n/translations';
 import './styles/index.css';
 
@@ -22,9 +23,11 @@ function App() {
   const { language, setLanguage } = useLanguage();
   const t = translations[language];
   const featuredProject = projects.find((project) => project.featured) ?? projects[0]!;
+  useScrollReveal();
 
   return (
     <>
+      <div className="scroll-progress" aria-hidden="true" />
       <Header language={language} setLanguage={setLanguage} t={t} />
       <LiquidJourney />
 

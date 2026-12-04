@@ -1,0 +1,109 @@
+/* ── Apple-style refinements: scroll reveal, progress, timeline rail ── */
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.985);
+  transition:
+    opacity 700ms var(--liquid-control-ease) var(--reveal-delay, 0ms),
+    transform 800ms var(--liquid-control-ease) var(--reveal-delay, 0ms);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+.scroll-progress {
+  position: fixed;
+  z-index: 60;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--gradient-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: scroll-progress-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes scroll-progress-grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+h1 {
+  background: linear-gradient(180deg, var(--ink) 40%, color-mix(in srgb, var(--ink) 62%, var(--cyan-2)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.section-copy h2 {
+  letter-spacing: -0.03em;
+}
+
+/* Experience timeline rail */
+
+.timeline-list {
+  position: relative;
+  padding-left: clamp(24px, 4vw, 44px);
+}
+
+.timeline-list::before {
+  content: "";
+  position: absolute;
+  inset: 12px auto 12px 7px;
+  width: 2px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--cyan), var(--indigo) 60%, transparent);
+  opacity: 0.55;
+}
+
+.timeline-list > .timeline-block {
+  position: relative;
+}
+
+.timeline-list > .timeline-block::before {
+  content: "";
+  position: absolute;
+  top: 38px;
+  left: calc(-1 * clamp(24px, 4vw, 44px) + 1px);
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cyan) 22%, transparent);
+}
+
+.timeline-meta svg {
+  flex: none;
+}
+
+@media (max-width: 640px) {
+  .timeline-list {
+    padding-left: 22px;
+  }
+
+  .timeline-list > .timeline-block::before {
+    left: -22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .scroll-progress {
+    display: none;
+  }
+}
