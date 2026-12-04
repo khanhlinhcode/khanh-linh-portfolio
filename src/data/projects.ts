@@ -24,7 +24,7 @@ export type ProjectId = 'nlp-academic-search-rag-engine' | 'drowsiness-edge-iot'
   | 'auto-race-2024' | 'yolov8-face-mask' | 'ai-currency-recognition'
   | 'farta-market' | 'auto-video-pipeline' | 'certchain';
 
-export type LiveProjectKind = 'blockchain' | 'product' | 'nlp' | 'commerce' | 'venue';
+export type LiveProjectKind = 'blockchain' | 'product' | 'nlp' | 'commerce';
 
 export type LiveProject = {
   id: string;
@@ -50,14 +50,6 @@ export const liveProjects: LiveProject[] = [
     kind: 'product',
     stack: ['React', 'Vite', 'Framer Motion', 'Cloudinary'],
     monogram: 'PN',
-  },
-  {
-    id: 'loop-beer-club-live',
-    name: 'LOOP Beer Club',
-    url: 'https://neon-lotus-lounge.vercel.app/',
-    kind: 'venue',
-    stack: ['Vite', 'Vercel'],
-    monogram: 'LB',
   },
   {
     id: 'farta-market-live',

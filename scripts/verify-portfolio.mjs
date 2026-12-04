@@ -41,8 +41,7 @@ const ids = projects.map(({ id }) => id).sort();
 assert.equal(new Set(ids).size, projects.length);
 assert.equal(projects.length, 8);
 assert.ok(projects.find((project) => project.id === 'certchain').featured);
-assert.equal(liveProjects.length, 5);
-assert.ok(liveProjects.some((project) => project.id === 'loop-beer-club-live'));
+assert.equal(liveProjects.length, 4);
 assert.ok(liveProjects.some((project) => project.id === 'farta-market-live'));
 assert.ok(!liveProjects.some((project) => /drows/i.test(JSON.stringify(project))));
 assert.deepEqual(projects.find((project) => project.id === 'drowsiness-edge-iot').links, []);
@@ -74,4 +73,4 @@ for (const [language, t] of Object.entries(translations)) {
   assert.ok(!JSON.stringify(t.experience).includes('"period"'));
   assert.ok(experienceHtml.includes('OneMekong') && experienceHtml.includes('Tien Phong'));
 }
-console.log('PASS: 8 projects, 5 public entries, EN/VI parity, date-free experience, Drowsy description-only rendering, HTTPS links, and AI Olympic 2026.');
+console.log('PASS: 8 projects, 4 public entries, EN/VI parity, date-free experience, Drowsy description-only rendering, HTTPS links, and AI Olympic 2026.');

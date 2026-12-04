@@ -279,14 +279,6 @@ export const translations: Record<Language, TranslationDictionary> = {
         status: 'Public website',
         limitation: 'This landing page does not establish an integrated booking backend or completed reservation.',
       },
-      'loop-beer-club-live': {
-        category: 'Venue website',
-        description: 'Bilingual Vietnamese and English website for LOOP Beer Club, a Hanoi venue, with light and dark themes.',
-        previewTitle: 'LOOP Beer Club',
-        previewHint: 'Hanoi · lit · loud · loop',
-        status: 'Public website',
-        limitation: 'Only the public page and deployment status were checked; no booking backend or reservation flow is claimed.',
-      },
       'nlp-academic-search-live': {
         category: 'NLP / RAG application',
         description: 'Streamlit entry point for hybrid academic retrieval and citation-based answers, backed by a separate FastAPI service.',
@@ -576,14 +568,6 @@ export const translations: Record<Language, TranslationDictionary> = {
         previewHint: 'Ẩm thực Nam Bộ · Cần Thơ',
         status: 'Website public',
         limitation: 'Landing page này không chứng minh có backend đặt bàn tích hợp hoặc một lượt đặt bàn đã hoàn tất.',
-      },
-      'loop-beer-club-live': {
-        category: 'Website địa điểm',
-        description: 'Website song ngữ Việt và Anh cho LOOP Beer Club tại Hà Nội, có giao diện sáng và tối.',
-        previewTitle: 'LOOP Beer Club',
-        previewHint: 'Hà Nội · lit · loud · loop',
-        status: 'Website public',
-        limitation: 'Chỉ kiểm tra trang public và trạng thái triển khai; không khẳng định có backend đặt bàn hay luồng đặt chỗ.',
       },
       'nlp-academic-search-live': {
         category: 'Ứng dụng NLP / RAG',

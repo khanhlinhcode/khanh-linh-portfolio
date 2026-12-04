@@ -1,4 +1,4 @@
-import { ArrowUpRight, Beer, Blocks, BrainCircuit, ShoppingBag, UtensilsCrossed } from 'lucide-react';
+import { ArrowUpRight, Blocks, BrainCircuit, ShoppingBag, UtensilsCrossed } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { liveProjects, type LiveProjectKind } from '../data/projects';
 import { useStackedProjectDeck } from '../hooks/useStackedProjectDeck';
@@ -11,7 +11,6 @@ type ProjectStackStyle = CSSProperties & {
 
 function ProjectIcon({ kind }: { kind: LiveProjectKind }) {
   if (kind === 'commerce') return <ShoppingBag size={22} aria-hidden="true" />;
-  if (kind === 'venue') return <Beer size={22} aria-hidden="true" />;
   if (kind === 'blockchain') {
     return <Blocks size={22} aria-hidden="true" />;
   }
@@ -47,7 +46,7 @@ function ProjectPreview({
     );
   }
 
-  if (kind === 'product' || kind === 'commerce' || kind === 'venue') {
+  if (kind === 'product' || kind === 'commerce') {
     return (
       <div className="live-project-visual live-project-visual--restaurant" aria-hidden="true">
         <span className="restaurant-monogram">{monogram}</span>
