@@ -5,14 +5,14 @@ export default function AboutSection({ t }: { t: TranslationDictionary }) {
   return (
     <section className="section about-section" id="about">
       <SectionTitle {...t.sections.about} />
-      <div className="about-grid">
+      <dl className="spec-list spec-list--large">
         {t.aboutHighlights.map((item) => (
-          <article className="about-card" data-liquid-hover="card" key={item.title}>
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-          </article>
+          <div className="spec-row" key={item.title}>
+            <dt>{item.title}</dt>
+            <dd>{item.description}</dd>
+          </div>
         ))}
-      </div>
+      </dl>
     </section>
   );
 }

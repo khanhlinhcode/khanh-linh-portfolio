@@ -1,45 +1,21 @@
-import {
-  Blocks,
-  Code2,
-  Cpu,
-  Database,
-  Rocket,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  Wrench,
-} from 'lucide-react';
 import { skillTiers, type SkillGroup } from '../data/skills';
 import type { TranslationDictionary } from '../i18n/translations';
 import SectionTitle from './SectionTitle';
 
-const skillIconMap = {
-  blocks: Blocks,
-  code: Code2,
-  cpu: Cpu,
-  database: Database,
-  rocket: Rocket,
-  search: Search,
-  shield: ShieldCheck,
-  sparkles: Sparkles,
-  wrench: Wrench,
-};
-
-function SkillCard({ group, t }: { group: SkillGroup; t: TranslationDictionary }) {
-  const Icon = skillIconMap[group.icon] ?? Code2;
+function SkillRow({ group, t }: { group: SkillGroup; t: TranslationDictionary }) {
+  const title = t.skillTitles[group.title] ?? group.title;
 
   return (
-    <article className="skill-card" data-liquid-hover="card">
-      <div className="card-heading">
-        <Icon size={21} aria-hidden="true" />
-        <h4>{t.skillTitles[group.title] ?? group.title}</h4>
-      </div>
-      <ul className="skill-tags" aria-label={t.skillTitles[group.title] ?? group.title}>
-        {group.items.map((item) => (
-          <li data-liquid-hover="chip" key={item}>{item}</li>
-        ))}
-      </ul>
-    </article>
+    <div className="spec-row">
+      <dt>{title}</dt>
+      <dd>
+        <ul className="skill-inline" aria-label={title}>
+          {group.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </dd>
+    </div>
   );
 }
 
@@ -63,11 +39,11 @@ export default function SkillsSection({ t }: { t: TranslationDictionary }) {
                 <h3 id={headingId}>{tierCopy.title}</h3>
                 <p>{tierCopy.description}</p>
               </div>
-              <div className="skills-grid">
+              <dl className="spec-list">
                 {tier.groups.map((group) => (
-                  <SkillCard group={group} key={group.title} t={t} />
+                  <SkillRow group={group} key={group.title} t={t} />
                 ))}
-              </div>
+              </dl>
             </section>
           );
         })}

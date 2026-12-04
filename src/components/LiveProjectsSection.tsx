@@ -1,4 +1,4 @@
-import { ArrowUpRight, Blocks, BrainCircuit, ShoppingBag, UtensilsCrossed } from 'lucide-react';
+import { ArrowUpRight, Beer, Blocks, BrainCircuit, ShoppingBag, UtensilsCrossed } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { liveProjects, type LiveProjectKind } from '../data/projects';
 import { useStackedProjectDeck } from '../hooks/useStackedProjectDeck';
@@ -11,6 +11,7 @@ type ProjectStackStyle = CSSProperties & {
 
 function ProjectIcon({ kind }: { kind: LiveProjectKind }) {
   if (kind === 'commerce') return <ShoppingBag size={22} aria-hidden="true" />;
+  if (kind === 'venue') return <Beer size={22} aria-hidden="true" />;
   if (kind === 'blockchain') {
     return <Blocks size={22} aria-hidden="true" />;
   }
@@ -25,10 +26,12 @@ function ProjectIcon({ kind }: { kind: LiveProjectKind }) {
 function ProjectPreview({
   hint,
   kind,
+  monogram,
   title,
 }: {
   hint?: string;
   kind: LiveProjectKind;
+  monogram?: string;
   title: string;
 }) {
   if (kind === 'blockchain') {
@@ -44,10 +47,10 @@ function ProjectPreview({
     );
   }
 
-  if (kind === 'product' || kind === 'commerce') {
+  if (kind === 'product' || kind === 'commerce' || kind === 'venue') {
     return (
       <div className="live-project-visual live-project-visual--restaurant" aria-hidden="true">
-        <span className="restaurant-monogram">{kind === 'commerce' ? 'FM' : 'PN'}</span>
+        <span className="restaurant-monogram">{monogram}</span>
         <div>
           <strong>{title}</strong>
           {hint ? <span>{hint}</span> : null}
@@ -98,7 +101,7 @@ export default function LiveProjectsSection({ t }: { t: TranslationDictionary })
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  <ProjectPreview hint={copy.previewHint} kind={project.kind} title={copy.previewTitle} />
+                  <ProjectPreview hint={copy.previewHint} kind={project.kind} monogram={project.monogram} title={copy.previewTitle} />
 
                   <div className="live-project-content">
                     <div className="live-project-meta">

@@ -546,3 +546,37 @@ html[data-theme] .status-pill {
 html[data-theme] .status-band {
   color: var(--ink-2);
 }
+
+/* Summary strip: three plain columns, no boxes */
+
+html[data-theme] .summary-strip,
+html[data-theme="light"] .summary-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: 0;
+  padding: 40px 0 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+
+html[data-theme] .summary-strip div,
+html[data-theme="light"] .summary-strip div {
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+html[data-theme] .summary-strip strong {
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 760px) {
+  html[data-theme] .summary-strip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}

@@ -24,7 +24,7 @@ export type ProjectId = 'nlp-academic-search-rag-engine' | 'drowsiness-edge-iot'
   | 'auto-race-2024' | 'yolov8-face-mask' | 'ai-currency-recognition'
   | 'farta-market' | 'auto-video-pipeline' | 'certchain';
 
-export type LiveProjectKind = 'blockchain' | 'product' | 'nlp' | 'commerce';
+export type LiveProjectKind = 'blockchain' | 'product' | 'nlp' | 'commerce' | 'venue';
 
 export type LiveProject = {
   id: string;
@@ -32,6 +32,7 @@ export type LiveProject = {
   url: string;
   kind: LiveProjectKind;
   stack: string[];
+  monogram?: string;
 };
 
 export const liveProjects: LiveProject[] = [
@@ -48,6 +49,15 @@ export const liveProjects: LiveProject[] = [
     url: 'https://phuongnamrestaurant.vercel.app/',
     kind: 'product',
     stack: ['React', 'Vite', 'Framer Motion', 'Cloudinary'],
+    monogram: 'PN',
+  },
+  {
+    id: 'loop-beer-club-live',
+    name: 'LOOP Beer Club',
+    url: 'https://neon-lotus-lounge.vercel.app/',
+    kind: 'venue',
+    stack: ['Vite', 'Vercel'],
+    monogram: 'LB',
   },
   {
     id: 'farta-market-live',
@@ -55,6 +65,7 @@ export const liveProjects: LiveProject[] = [
     url: 'https://fartamarket.company/',
     kind: 'commerce',
     stack: ['React', 'Laravel 12', 'Sanctum', 'MySQL', 'Cloudflare Pages', 'Northflank'],
+    monogram: 'FM',
   },
   {
     id: 'nlp-academic-search-live',
