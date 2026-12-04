@@ -1,18 +1,5 @@
 /* ── Apple-style refinements: scroll reveal, progress, timeline rail ── */
 
-.reveal {
-  opacity: 0;
-  transform: translate3d(0, 28px, 0) scale(0.985);
-  transition:
-    opacity 700ms var(--liquid-control-ease) var(--reveal-delay, 0ms),
-    transform 800ms var(--liquid-control-ease) var(--reveal-delay, 0ms);
-}
-
-.reveal.is-revealed {
-  opacity: 1;
-  transform: none;
-}
-
 .scroll-progress {
   position: fixed;
   z-index: 60;
@@ -90,12 +77,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
   .scroll-progress {
     display: none;
   }
@@ -252,7 +233,7 @@ html[data-theme] .hero-title {
 
 html[data-theme] h1,
 html[data-theme] h2 {
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.035em;
 }
 
@@ -381,7 +362,7 @@ html[data-theme] a.button:not(.secondary):not(.ghost) {
 
 html[data-theme] h1,
 html[data-theme] h2 {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 html[data-theme] .project-status,

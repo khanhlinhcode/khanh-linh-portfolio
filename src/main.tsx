@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import { StrictMode, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import AboutSection from './components/AboutSection';
 import { BackToTopButton } from './components/BackToTopButton';
@@ -14,7 +14,7 @@ import SummaryStrip from './components/SummaryStrip';
 import { projects } from './data/projects';
 import { profile } from './data/profile';
 import { useLanguage } from './hooks/useLanguage';
-import { useScrollReveal } from './hooks/useScrollReveal';
+import { useGsapMotion } from './hooks/useGsapMotion';
 import { translations } from './i18n/translations';
 import './styles/index.css';
 
@@ -22,14 +22,15 @@ function App() {
   const { language, setLanguage } = useLanguage();
   const t = translations[language];
   const featuredProject = projects.find((project) => project.featured) ?? projects[0]!;
-  useScrollReveal();
+  const mainRef = useRef<HTMLElement>(null);
+  useGsapMotion(mainRef, language);
 
   return (
     <>
       <div className="scroll-progress" aria-hidden="true" />
       <Header language={language} setLanguage={setLanguage} t={t} />
 
-      <main id="top">
+      <main id="top" ref={mainRef}>
         <Hero featuredProject={featuredProject} t={t} />
         <SummaryStrip t={t} />
         <AboutSection t={t} />

@@ -1,0 +1,275 @@
+/* ── Typography: one family, one scale, three weights (400 / 500 / 600) ──
+   Loaded last so every role below wins over legacy per-component sizes. */
+
+:root {
+  --fs-meta: 0.75rem;
+  --fs-small: 0.875rem;
+  --fs-ui: 0.9375rem;
+  --fs-body: 1.0625rem;
+  --fs-title: 1.3125rem;
+  --fs-lead: clamp(1.1875rem, 0.35vw + 1.1rem, 1.375rem);
+  --fs-subhead: clamp(1.375rem, 1vw + 1rem, 1.75rem);
+  --fs-h3: clamp(1.5rem, 1.5vw + 1.1rem, 2.25rem);
+  --fs-h2: clamp(2rem, 3.2vw + 0.8rem, 3.25rem);
+  --fs-display: clamp(2.75rem, 6.2vw, 5.25rem);
+
+  --lh-display: 1.05;
+  --lh-h2: 1.1;
+  --lh-h3: 1.2;
+  --lh-title: 1.3;
+  --lh-body: 1.6;
+  --lh-small: 1.5;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  --type-small: var(--fs-small);
+  --type-body: var(--fs-body);
+  --type-display: var(--fs-display);
+  --type-title: var(--fs-h2);
+  --text-card-title: var(--fs-title);
+  --text-hero: var(--fs-display);
+  --text-section-title: var(--fs-h2);
+}
+
+html[data-theme] {
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+html[data-theme] body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  font-optical-sizing: auto;
+  font-feature-settings: "kern" 1, "calt" 1, "ss03" 1;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-theme] button,
+html[data-theme] input,
+html[data-theme] textarea {
+  font-family: inherit;
+}
+
+html[data-theme] h1,
+html[data-theme] h2,
+html[data-theme] h3,
+html[data-theme] h4,
+html[data-theme] strong,
+html[data-theme] b,
+html[data-theme] th {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+}
+
+/* Display + headings: tight tracking and leading, balanced wrapping */
+
+html[data-theme] h1 {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: -0.04em;
+}
+
+html[data-theme] h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: -0.032em;
+}
+
+html[data-theme] h3 {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: -0.02em;
+}
+
+/* Vietnamese stacks diacritics above capitals: give display lines more air */
+html[lang="vi"] h1 { line-height: 1.12; }
+html[lang="vi"] h2 { line-height: 1.18; }
+html[lang="vi"] h3 { line-height: 1.34; }
+
+html[data-theme] .showcase-project h2 {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+  letter-spacing: -0.02em;
+}
+
+html[data-theme] .skill-tier-heading h3,
+html[data-theme] .spec-list--large .spec-row dt,
+html[data-theme] .live-project-content h3 {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: -0.028em;
+}
+
+html[data-theme] .project-group-title,
+html[data-theme] .restaurant-monogram,
+html[data-theme] .live-project-visual strong {
+  font-size: var(--fs-subhead);
+  line-height: var(--lh-title);
+  letter-spacing: -0.02em;
+}
+
+/* Lead copy */
+
+html[data-theme] .hero-title {
+  font-size: var(--fs-subhead);
+  font-weight: var(--fw-medium);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+html[data-theme] .hero-text,
+html[data-theme] .section-title p,
+html[data-theme] .skill-tier-heading p,
+html[data-theme] .spec-list--large .spec-row dd,
+html[data-theme] .skill-tier[data-tier="ai"] .skill-inline,
+html[data-theme] .spec-row dt {
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+}
+
+html[data-theme] .spec-row dt {
+  font-size: var(--fs-title);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-title);
+  letter-spacing: -0.02em;
+}
+
+html[data-theme] .spec-list--large .spec-row dt {
+  font-size: var(--fs-h3);
+}
+
+html[data-theme] .skill-tier[data-tier="ai"] .skill-inline {
+  font-weight: var(--fw-medium);
+}
+
+/* Body copy */
+
+html[data-theme] p,
+html[data-theme] li,
+html[data-theme] dd,
+html[data-theme] .summary-strip span,
+html[data-theme] .skill-inline,
+html[data-theme] .timeline-company,
+html[data-theme] .cert-list strong,
+html[data-theme] .brand-copy strong,
+html[data-theme] .live-project-link,
+html[data-theme] .site-nav a,
+html[data-theme] .site-footer span {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+html[data-theme] .summary-strip strong,
+html[data-theme] .showcase-profile strong {
+  font-size: var(--fs-title);
+  line-height: var(--lh-title);
+}
+
+html[data-theme] .timeline-company,
+html[data-theme] .cert-list strong,
+html[data-theme] .subtle-label {
+  font-weight: var(--fw-medium);
+}
+
+html[data-theme] .site-nav a,
+html[data-theme] .site-footer span,
+html[data-theme] .header-actions a,
+html[data-theme] .header-actions a span,
+html[data-theme] .language-toggle button,
+html[data-theme] .mobile-menu-actions a,
+html[data-theme] .focus-grid span,
+html[data-theme] .showcase-links a,
+html[data-theme] .project-links a,
+html[data-theme] .back-to-top {
+  font-size: var(--fs-ui);
+  line-height: 1.2;
+  letter-spacing: -0.006em;
+}
+
+html[data-theme] .button {
+  font-size: var(--fs-ui);
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.01em;
+}
+
+html[data-theme] .hero-actions .button,
+html[data-theme] .contact-actions .button,
+html[data-theme] .section-action .button {
+  font-size: var(--fs-body);
+}
+
+html[data-theme] .brand-mark {
+  font-size: var(--fs-ui);
+  letter-spacing: 0;
+}
+
+/* Secondary + meta */
+
+html[data-theme] .tags span,
+html[data-theme] .mini-stack span,
+html[data-theme] .hero-footer span,
+html[data-theme] .skill-tags li,
+html[data-theme] .status-pill,
+html[data-theme] .featured-badge,
+html[data-theme] .project-status,
+html[data-theme] .project-category,
+html[data-theme] .project-limitation,
+html[data-theme] .project-topline span,
+html[data-theme] .status-band span,
+html[data-theme] .live-projects-status span,
+html[data-theme] .live-project-meta span,
+html[data-theme] .live-project-domain,
+html[data-theme] .live-project-stack-label,
+html[data-theme] .live-project-content p,
+html[data-theme] .nlp-query,
+html[data-theme] small {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  letter-spacing: 0;
+}
+
+html[data-theme] .live-project-stack li,
+html[data-theme] .live-project-visual span:not(.restaurant-monogram) {
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+html[data-theme] .live-project-stack li {
+  font-weight: var(--fw-medium);
+}
+
+html[data-theme] .project-category,
+html[data-theme] .project-status,
+html[data-theme] .featured-badge,
+html[data-theme] .project-topline span,
+html[data-theme] .live-projects-status span {
+  font-weight: var(--fw-medium);
+}
+
+html[data-theme] .featured-badge,
+html[data-theme] .project-topline span {
+  font-weight: var(--fw-semibold);
+}
+
+/* Numbers and dates align in columns */
+html[data-theme] .timeline-meta small,
+html[data-theme] .live-project-domain {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Labels keep sentence case */
+html[data-theme] .subtle-label,
+html[data-theme] .eyebrow,
+html[data-theme] .project-topline,
+html[data-theme] .live-project-stack-label {
+  text-transform: none;
+}

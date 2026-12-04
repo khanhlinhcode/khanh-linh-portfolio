@@ -8,7 +8,7 @@ export default function SectionTitle({
   return (
     <div className="section-title">
       <div className="section-copy">
-        <h2>{title}</h2>
+        <h2 key={title}>{title}</h2>
         {description ? <p>{description}</p> : null}
       </div>
     </div>

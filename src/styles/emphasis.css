@@ -1,0 +1,120 @@
+/* ── Emphasis: rhythm, tonal bands, timeline progress, hover feedback ── */
+
+:root {
+  --section-y: clamp(88px, 11vw, 152px);
+  --bg-band: #101012;
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+[data-theme="light"] {
+  --bg-band: #ebebf0;
+}
+
+/* Masked headline lines (GSAP SplitText): room for Vietnamese diacritics and descenders */
+.split-line-mask {
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+
+/* Tonal bands break the page into scenes. They go edge to edge while the content keeps its column. */
+html[data-theme] #skills,
+html[data-theme] #credentials {
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+  padding-inline: max(24px, calc((100vw - var(--container)) / 2));
+  background: var(--bg-band);
+}
+
+html[data-theme] #skills,
+html[data-theme] #credentials,
+html[data-theme] #experience,
+html[data-theme] #contact {
+  border-top: 0;
+}
+
+/* Timeline: a progress rail and nodes that light up as they are reached */
+.timeline-list::after {
+  content: "";
+  position: absolute;
+  inset: 12px auto 12px 7px;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--accent-blue);
+  transform: scaleY(var(--rail, 1));
+  transform-origin: top center;
+  pointer-events: none;
+}
+
+html[data-theme] .timeline-list > .timeline-block::before {
+  z-index: 1;
+  border: 2px solid var(--line-strong);
+  background: var(--bg);
+  transition:
+    transform 320ms var(--ease-out-quart),
+    background-color 240ms ease,
+    border-color 240ms ease,
+    box-shadow 320ms var(--ease-out-quart);
+}
+
+html[data-theme] .timeline-list > .timeline-block.is-reached::before {
+  border-color: var(--accent-blue);
+  background: var(--accent-blue);
+}
+
+html[data-theme] .timeline-list > .timeline-block.is-current::before {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent-blue) 24%, transparent);
+}
+
+/* Hover and press feedback, pointer devices only */
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme] .project-card,
+  html[data-theme] .info-block {
+    transition: transform 260ms var(--ease-out-quart);
+  }
+
+  html[data-theme] .project-card:hover,
+  html[data-theme] .info-block:hover {
+    transform: translateY(-4px);
+  }
+}
+
+html[data-theme] .button,
+html[data-theme] .showcase-links a,
+html[data-theme] .project-links a {
+  transition:
+    transform 160ms var(--ease-out-quart),
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+html[data-theme] .button:active,
+html[data-theme] .showcase-links a:active,
+html[data-theme] .project-links a:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .project-card,
+  html[data-theme] .info-block,
+  html[data-theme] .button,
+  html[data-theme] .showcase-links a,
+  html[data-theme] .project-links a,
+  html[data-theme] .timeline-list > .timeline-block::before {
+    transition: none;
+  }
+
+  html[data-theme] .project-card:hover,
+  html[data-theme] .info-block:hover,
+  html[data-theme] .button:active {
+    transform: none;
+  }
+
+  html[data-theme] .timeline-list > .timeline-block::before {
+    border-color: var(--accent-blue);
+    background: var(--accent-blue);
+  }
+}

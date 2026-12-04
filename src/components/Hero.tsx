@@ -102,7 +102,7 @@ export default function Hero({ featuredProject, t }: { featuredProject: Project;
       <div className="hero-inner">
         <div className="hero-layout">
           <div className="hero-copy">
-            <h1 id="hero-title">{t.hero.headline}</h1>
+            <h1 id="hero-title" key={t.hero.headline}>{t.hero.headline}</h1>
             <p className="hero-title">{t.hero.title}</p>
             <p className="hero-text">{t.hero.description}</p>
             <div className="hero-actions">
