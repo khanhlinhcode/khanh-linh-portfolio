@@ -52,7 +52,7 @@ function HeroShowcase({ featuredProject, t }: { featuredProject: Project; t: Tra
           <span>{t.hero.featuredProject}</span>
           <ShieldCheck size={18} aria-hidden="true" />
         </div>
-        <h3>{featuredProject.name}</h3>
+        <h2>{featuredProject.name}</h2>
         <p>{t.hero.featuredSummary}</p>
         <div className="mini-stack" aria-label={`${featuredProject.name} technology stack`}>
           {featuredProject.stack.slice(0, 5).map((item) => (

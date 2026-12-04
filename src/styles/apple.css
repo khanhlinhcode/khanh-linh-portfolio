@@ -371,3 +371,61 @@ html[data-theme="light"] h1 {
   color: var(--ink);
   -webkit-text-fill-color: currentColor;
 }
+
+/* ── Audit fixes ── */
+
+html[data-theme] .button.primary,
+html[data-theme] a.button:not(.secondary):not(.ghost) {
+  background: #0071e3;
+}
+
+html[data-theme] h1,
+html[data-theme] h2 {
+  font-weight: 700;
+}
+
+html[data-theme] .project-status,
+html[data-theme] .project-category,
+html[data-theme] .live-project-stack-label,
+html[data-theme] .live-project-link,
+html[data-theme] .subtle-label,
+html[data-theme] .skill-tags li {
+  font-weight: 500;
+}
+
+html[data-theme] .live-projects-shell,
+html[data-theme] .live-project-card {
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-theme] .live-projects-shell {
+  background: transparent;
+}
+
+html[data-theme] .live-project-card {
+  background: var(--surface);
+}
+
+html[data-theme="light"] .live-project-card {
+  background: #ffffff;
+}
+
+html[data-theme] .live-project-visual {
+  background: #1d1d1f;
+}
+
+html[data-theme] .live-project-visual::before,
+html[data-theme] .live-project-visual::after {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  html[data-theme] .brand,
+  html[data-theme] .language-toggle button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
