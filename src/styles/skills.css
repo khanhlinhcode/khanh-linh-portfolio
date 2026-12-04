@@ -83,7 +83,7 @@
 .skill-card .card-heading h4 {
   margin: 0;
   color: var(--ink-2);
-  font-family: "Sora", sans-serif;
+  font-family: var(--font-display);
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: -0.01em;

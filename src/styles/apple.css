@@ -37,13 +37,6 @@
   }
 }
 
-h1 {
-  background: linear-gradient(180deg, var(--ink) 40%, color-mix(in srgb, var(--ink) 62%, var(--cyan-2)));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
 .section-copy h2 {
   letter-spacing: -0.03em;
 }
@@ -106,4 +99,275 @@ h1 {
   .scroll-progress {
     display: none;
   }
+}
+
+/* ── Flat, neutral surfaces (replaces neon glass look) ── */
+
+html[data-theme] body {
+  background: var(--bg);
+  letter-spacing: -0.011em;
+}
+
+html[data-theme] body::before,
+html[data-theme] .hero::before,
+html[data-theme] .hero::after,
+html[data-theme] .hero-copy::before,
+html[data-theme] .site-header::before {
+  display: none;
+}
+
+html[data-theme] .hero,
+html[data-theme] .credentials-section {
+  background: transparent;
+  border-bottom: 0;
+}
+
+html[data-theme] .site-header {
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+html[data-theme] .site-header.is-scrolled {
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+html[data-theme] .brand-mark {
+  border: 0;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: none;
+}
+
+html[data-theme] .brand-copy strong {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+html[data-theme] .site-nav,
+html[data-theme] .header-actions a,
+html[data-theme] .language-toggle,
+html[data-theme] .icon-button {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html[data-theme] .site-nav a {
+  border-radius: 980px;
+  font-weight: 500;
+}
+
+html[data-theme] .site-nav a.is-active,
+html[data-theme] .language-toggle button.is-active {
+  background: var(--liquid-control-surface);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+html[data-theme] .site-nav a.is-active::after {
+  display: none;
+}
+
+html[data-theme] .hero-showcase,
+html[data-theme] .about-card,
+html[data-theme] .skill-card,
+html[data-theme] .project-card,
+html[data-theme] .project-card.featured,
+html[data-theme] .timeline-block,
+html[data-theme] .info-block,
+html[data-theme] .cert-list div,
+html[data-theme] .contact-panel,
+html[data-theme] .contact-grid a,
+html[data-theme] .contact-grid > span,
+html[data-theme] .summary-strip,
+html[data-theme] .hero-identity,
+html[data-theme] .live-projects-shell {
+  border: 0;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-theme="light"] .hero-showcase,
+html[data-theme="light"] .about-card,
+html[data-theme="light"] .skill-card,
+html[data-theme="light"] .project-card,
+html[data-theme="light"] .timeline-block,
+html[data-theme="light"] .info-block,
+html[data-theme="light"] .cert-list div,
+html[data-theme="light"] .contact-panel,
+html[data-theme="light"] .summary-strip,
+html[data-theme="light"] .hero-identity {
+  background: #ffffff;
+}
+
+html[data-theme="light"] body {
+  background: #f5f5f7;
+}
+
+html[data-theme] .summary-strip {
+  background: transparent;
+  padding: 0;
+  gap: 16px;
+}
+
+html[data-theme] .summary-strip div {
+  border-radius: 24px;
+  background: var(--surface);
+}
+
+html[data-theme="light"] .summary-strip div {
+  background: #ffffff;
+}
+
+html[data-theme] .summary-strip > div::before {
+  display: none;
+}
+
+html[data-theme] .summary-strip strong,
+html[data-theme] .eyebrow,
+html[data-theme] .project-topline {
+  color: var(--accent-blue);
+}
+
+html[data-theme] .eyebrow,
+html[data-theme] .project-topline {
+  text-transform: none;
+  font-weight: 600;
+}
+
+html[data-theme] .hero-title {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+html[data-theme] h1,
+html[data-theme] h2 {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+html[data-theme] h1 {
+  line-height: 1.04;
+}
+
+html[data-theme] .timeline-company {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+html[data-theme] .tags span,
+html[data-theme] .mini-stack span,
+html[data-theme] .hero-footer span,
+html[data-theme] .skill-tags li,
+html[data-theme] .status-pill {
+  border: 0;
+  border-radius: 980px;
+  background: var(--liquid-control-surface);
+  color: var(--ink-2);
+  font-weight: 500;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html[data-theme] .button,
+html[data-theme] .showcase-links a,
+html[data-theme] .project-links a {
+  border: 0;
+  border-radius: 980px;
+  box-shadow: none;
+  font-weight: 500;
+}
+
+html[data-theme] .button.primary,
+html[data-theme] a.button:not(.secondary):not(.ghost) {
+  background: var(--accent-blue);
+  color: #ffffff;
+}
+
+html[data-theme] .button.secondary,
+html[data-theme] .button.ghost,
+html[data-theme] .showcase-links a,
+html[data-theme] .project-links a {
+  background: var(--liquid-control-surface);
+  color: var(--ink);
+}
+
+html[data-theme] .site-footer {
+  border-top: 1px solid var(--line);
+  background: transparent;
+}
+
+html[data-theme] [data-liquid-hover="card"]:hover,
+html[data-theme] [data-liquid-hover="card"]:focus-within {
+  border-color: transparent;
+}
+
+html[data-theme] .timeline-list::before {
+  background: var(--line-strong);
+  opacity: 1;
+}
+
+html[data-theme] .timeline-list > .timeline-block::before {
+  background: var(--accent-blue);
+  border-color: var(--bg);
+  box-shadow: none;
+}
+
+html[data-theme] .section-title p,
+html[data-theme] .hero-text {
+  color: var(--muted);
+}
+
+html[data-theme] .site-nav a::before,
+html[data-theme] .site-nav a::after,
+html[data-theme] .button::before,
+html[data-theme] .button::after {
+  display: none;
+}
+
+html[data-theme] .site-nav a,
+html[data-theme] .site-nav a.is-active,
+html[data-theme] .language-toggle button.is-active,
+html[data-theme] .button.primary {
+  border: 0;
+  box-shadow: none;
+}
+
+html[data-theme] .site-nav a.is-active,
+html[data-theme] .language-toggle button.is-active {
+  background: var(--liquid-control-surface);
+}
+
+html[data-theme] .button.primary {
+  background: var(--accent-blue);
+  color: #fff;
+}
+
+html[data-theme] .project-card.featured::before,
+html[data-theme] .project-card.featured::after {
+  display: none;
+}
+
+html[data-theme] .project-card.featured {
+  background: var(--surface);
+}
+
+html[data-theme="light"] .project-card.featured {
+  background: #ffffff;
+}
+
+html[data-theme="light"] h1 {
+  background: none;
+  color: var(--ink);
+  -webkit-text-fill-color: currentColor;
 }

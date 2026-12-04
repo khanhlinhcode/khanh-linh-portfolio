@@ -7,7 +7,6 @@ import CredentialsSection from './components/CredentialsSection';
 import ExperienceSection from './components/ExperienceSection';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import LiquidJourney from './components/LiquidJourney';
 import LiveProjectsSection from './components/LiveProjectsSection';
 import ProjectsSection from './components/ProjectsSection';
 import SkillsSection from './components/SkillsSection';
@@ -29,7 +28,6 @@ function App() {
     <>
       <div className="scroll-progress" aria-hidden="true" />
       <Header language={language} setLanguage={setLanguage} t={t} />
-      <LiquidJourney />
 
       <main id="top">
         <Hero featuredProject={featuredProject} t={t} />

@@ -79,7 +79,7 @@
     linear-gradient(145deg, rgba(111, 232, 213, 0.18), rgba(66, 199, 255, 0.08)),
     rgba(111, 232, 213, 0.08);
   color: var(--cyan);
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans);
   font-size: 1.1rem;
   font-weight: 700;
   box-shadow:
@@ -107,7 +107,7 @@
 
 .brand-copy strong {
   color: var(--ink);
-  font-family: "Sora", sans-serif;
+  font-family: var(--font-display);
   font-size: 1.22rem;
   font-weight: 700;
   line-height: 1.12;
@@ -332,7 +332,7 @@
   padding: 0 8px;
   background: transparent;
   color: var(--muted);
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans);
   font-size: 0.96rem;
   font-weight: 700;
   line-height: 1;

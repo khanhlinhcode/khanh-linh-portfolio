@@ -1,0 +1,79 @@
+/* Apple-style palette: neutral surfaces, one blue accent, system type. */
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Helvetica Neue", Arial, sans-serif;
+  --accent-blue: #2997ff;
+  --bg: #000000;
+  --bg-2: #0a0a0a;
+  --surface: #1d1d1f;
+  --surface-2: #161617;
+  --surface-strong: #1d1d1f;
+  --surface-elevated: #1d1d1f;
+  --surface-glass: #1d1d1f;
+  --ink: #f5f5f7;
+  --ink-2: #d2d2d7;
+  --muted: #a1a1a6;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --cyan: var(--accent-blue);
+  --cyan-2: var(--accent-blue);
+  --indigo: var(--accent-blue);
+  --coral: #a1a1a6;
+  --gradient-primary: linear-gradient(var(--accent-blue), var(--accent-blue));
+  --gradient-soft: none;
+  --apple-accent-gradient: linear-gradient(var(--accent-blue), var(--accent-blue));
+  --apple-glass-surface: rgba(29, 29, 31, 0.72);
+  --shadow: none;
+  --shadow-soft: none;
+  --shadow-elevated: none;
+  --depth-0: none;
+  --depth-1: none;
+  --depth-2: none;
+  --depth-3: none;
+  --depth-4: none;
+  --radius-xl: 20px;
+  --radius-lg: 18px;
+  --section-y: 120px;
+  --header-height: 52px;
+  --text-hero: clamp(2.9rem, 6.4vw, 5.4rem);
+  --text-section-title: clamp(2.1rem, 3.6vw, 3.5rem);
+  --liquid-control-surface: rgba(255, 255, 255, 0.08);
+  --liquid-control-hover-surface: rgba(255, 255, 255, 0.14);
+  --liquid-control-border: transparent;
+  --liquid-control-hover-border: transparent;
+  --liquid-control-shadow: none;
+  --liquid-control-hover-shadow: none;
+  --liquid-chip-shadow: none;
+  --liquid-chip-hover-shadow: none;
+  --liquid-control-highlight: none;
+}
+
+[data-theme="light"] {
+  --bg: #fbfbfd;
+  --bg-2: #f5f5f7;
+  --surface: #ffffff;
+  --surface-2: #f5f5f7;
+  --surface-strong: #ffffff;
+  --surface-elevated: #ffffff;
+  --surface-glass: #ffffff;
+  --ink: #1d1d1f;
+  --ink-2: #424245;
+  --muted: #6e6e73;
+  --line: rgba(0, 0, 0, 0.1);
+  --line-strong: rgba(0, 0, 0, 0.2);
+  --accent-blue: #0071e3;
+  --cyan: var(--accent-blue);
+  --cyan-2: var(--accent-blue);
+  --indigo: var(--accent-blue);
+  --coral: #6e6e73;
+  --apple-glass-surface: rgba(255, 255, 255, 0.72);
+  --liquid-control-surface: rgba(0, 0, 0, 0.05);
+  --liquid-control-hover-surface: rgba(0, 0, 0, 0.09);
+  --liquid-control-border: transparent;
+  --liquid-control-hover-border: transparent;
+  --liquid-control-shadow: none;
+  --liquid-control-hover-shadow: none;
+  --liquid-chip-shadow: none;
+  --liquid-chip-hover-shadow: none;
+}

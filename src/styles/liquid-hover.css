@@ -105,28 +105,6 @@ html:root [data-liquid-hover="chip"] {
   }
 }
 
-/* Keep the glass palette while avoiding repeated backdrop recomposition during scroll. */
-.liquid-journey:is(.is-moving, .is-settling, .is-bursting) ~ main :is(
-    .summary-strip,
-    .hero-identity,
-    .hero-showcase,
-    .about-card,
-    .skill-card,
-    .project-card,
-    .timeline-block,
-    .info-block,
-    .cert-list > div,
-    .contact-panel,
-    .contact-grid a,
-    .contact-grid > span,
-    .live-projects-shell,
-    [data-liquid-hover="control"],
-    [data-liquid-hover="chip"]
-  ) {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   [data-liquid-hover],
   [data-liquid-hover]:focus-visible,

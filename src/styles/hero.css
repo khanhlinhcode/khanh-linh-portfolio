@@ -108,7 +108,7 @@
 
 .hero-identity strong {
   color: var(--ink);
-  font-family: "Sora", sans-serif;
+  font-family: var(--font-display);
   font-size: 1.02rem;
   font-weight: 700;
   line-height: 1.12;
@@ -118,7 +118,7 @@
 .project-topline,
 .tags span,
 .mini-stack span {
-  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-sans);
   letter-spacing: 0;
 }
 
@@ -141,7 +141,7 @@ h1,
 h2,
 h3 {
   color: var(--ink);
-  font-family: "Sora", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0;
 }
@@ -329,7 +329,7 @@ h3 {
   gap: 9px;
   padding: 2px 1px 5px;
   color: var(--cyan);
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans);
   font-size: var(--text-label);
   font-weight: 700;
   text-transform: uppercase;
@@ -377,7 +377,7 @@ h3 {
   padding: 6px 9px;
   background: rgba(139, 140, 255, 0.12);
   color: #c9caff;
-  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-family: var(--font-sans);
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1;
@@ -390,7 +390,7 @@ h3 {
 
 .showcase-profile strong {
   color: var(--ink);
-  font-family: "Sora", sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1.24rem, 0.8vw + 1.05rem, 1.55rem);
   font-weight: 800;
   line-height: 1.1;
