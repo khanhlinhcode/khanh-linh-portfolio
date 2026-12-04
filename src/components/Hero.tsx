@@ -102,20 +102,6 @@ export default function Hero({ featuredProject, t }: { featuredProject: Project;
       <div className="hero-inner">
         <div className="hero-layout">
           <div className="hero-copy">
-            <div className="hero-identity">
-              <img
-                src={profile.avatar}
-                alt="Khanh Linh To avatar"
-                decoding="async"
-                fetchPriority="high"
-                height={52}
-                width={52}
-              />
-              <div>
-                <span className="eyebrow">{t.hero.badge}</span>
-                <strong>{profile.name}</strong>
-              </div>
-            </div>
             <h1 id="hero-title">{t.hero.headline}</h1>
             <p className="hero-title">{t.hero.title}</p>
             <p className="hero-text">{t.hero.description}</p>

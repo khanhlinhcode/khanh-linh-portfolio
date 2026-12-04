@@ -367,7 +367,7 @@
   overflow: hidden;
   color: var(--muted);
   font-family: var(--font-sans);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

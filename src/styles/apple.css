@@ -429,3 +429,120 @@ html[data-theme] .live-project-visual::after {
     min-width: 44px;
   }
 }
+
+/* ── Type system: SF-style optical tracking, inverse leading, 12px floor ── */
+
+:root {
+  --type-display: clamp(2.75rem, 6vw, 5.25rem);
+  --type-title: clamp(2rem, 3.4vw, 3.25rem);
+  --type-body: 1.0625rem;
+  --type-small: 0.8125rem;
+}
+
+html[data-theme] body {
+  font-size: var(--type-body);
+  line-height: 1.6;
+  letter-spacing: 0;
+  font-optical-sizing: auto;
+}
+
+html[data-theme="dark"] body {
+  line-height: 1.65;
+}
+
+html[data-theme] h1 {
+  font-size: var(--type-display);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+html[data-theme] h2 {
+  font-size: var(--type-title);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+
+html[data-theme] h3 {
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+html[data-theme] h4 {
+  letter-spacing: -0.01em;
+}
+
+html[data-theme] p,
+html[data-theme] li {
+  text-wrap: pretty;
+}
+
+html[data-theme] .hero-title {
+  font-size: clamp(1.25rem, 1.2vw + 1rem, 1.625rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+html[data-theme] .hero-text,
+html[data-theme] .section-title p {
+  max-width: 60ch;
+  line-height: 1.55;
+}
+
+html[data-theme] .tags span,
+html[data-theme] .mini-stack span,
+html[data-theme] .hero-footer span,
+html[data-theme] .skill-tags li,
+html[data-theme] .status-pill,
+html[data-theme] .featured-badge,
+html[data-theme] .project-status,
+html[data-theme] .project-category,
+html[data-theme] .live-project-meta span,
+html[data-theme] .live-project-domain,
+html[data-theme] .live-project-stack-label,
+html[data-theme] small {
+  font-size: max(var(--type-small), 0.75rem);
+  letter-spacing: 0.01em;
+}
+
+html[data-theme] .project-topline,
+html[data-theme] .project-category,
+html[data-theme] .eyebrow {
+  color: var(--muted);
+  text-transform: none;
+}
+
+html[data-theme] .summary-strip strong {
+  color: var(--ink);
+  letter-spacing: -0.015em;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-theme] .site-header {
+    background: var(--bg);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+html[data-theme] .showcase-project h2 {
+  max-width: none;
+  margin-bottom: 8px;
+  font-size: var(--text-card-title);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+html[data-theme] .status-band,
+html[data-theme] .status-pill {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+html[data-theme] .status-band {
+  color: var(--ink-2);
+}
