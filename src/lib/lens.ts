@@ -9,7 +9,8 @@ const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const FS = `
 precision highp float;
 uniform vec2 res, lens;
-uniform float R, t, headA, scroll, narrow;
+uniform float R, t, headA, scroll, narrow, quality, reveal;
+uniform vec3 dropA, dropB;
 uniform vec3 beat;
 uniform sampler2D tSoft, tSharp, tHead, tKeys;
 vec3 scene(vec2 px, float focus){
@@ -31,27 +32,50 @@ vec3 scene(vec2 px, float focus){
   col = mix(col, vec3(.018, .028, .055), quiet * .66 * (1. - focus));
   float key = clamp(dot(texture2D(tKeys, px / res).rgb, beat), 0., 1.);
   col = mix(col, vec3(.56, .90, 1.), key * mix(.07, 1., focus));
-  col = mix(col, vec3(.949, .937, .910), texture2D(tHead, px / res).a * headA);
+  float wipe = smoothstep(0., .22, reveal * 1.35 - px.x / res.x);
+  col = mix(col, vec3(.949, .937, .910), texture2D(tHead, px / res).a * headA * wipe);
   return col;
 }
+/* Liquid shape: the lens and two droplets joined with a smooth minimum. */
+float smin(float a, float b, float k){
+  float h = clamp(.5 + .5 * (b - a) / k, 0., 1.);
+  return mix(b, a, h) - k * h * (1. - h);
+}
+float mainDist(vec2 p){
+  vec2 v = p - lens;
+  float ang = atan(v.y, v.x + .0001);
+  return length(v) - R * (1. + .016 * sin(ang * 3. + t * 1.1) + .009 * sin(ang * 5. - t * .8));
+}
+float shape(vec2 p){
+  float k = R * .30;
+  return smin(smin(mainDist(p), length(p - dropA.xy) - dropA.z, k), length(p - dropB.xy) - dropB.z, k);
+}
 void main(){
-  vec2 px = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y);
-  vec2 v = px - lens;
-  float len = length(v);
-  vec2 dir = v / max(len, .001);
-  float ang = atan(dir.y, dir.x);
-  float rad = R * (1. + .016 * sin(ang * 3. + t * 1.1) + .009 * sin(ang * 5. - t * .8));
-  float inside = 1. - smoothstep(rad - 1.5, rad + .8, len);
-  float shadow = exp(-pow(max(length(v - vec2(R * .07, R * .17)) - R * .86, 0.) / (R * .22), 2.));
+  vec2 px = vec2(gl_FragCoord.x, res.y * quality - gl_FragCoord.y) / quality;
+  float d = shape(px);
+  float inside = 1. - smoothstep(-1.5, .8, d);
+  float shadow = exp(-pow(max(shape(px - vec2(R * .07, R * .17)) + R * .14, 0.) / (R * .22), 2.));
   vec3 outCol = vec3(0.);
   if (inside < 1.) outCol = scene(px, 0.) * (1. - .34 * shadow);
   vec3 col = outCol;
   if (inside > 0.) {
-    float c = min(len / rad, 1.), e = pow(c, 7.);
+    vec2 e = vec2(1.5, 0.);
+    vec2 grad = vec2(shape(px + e.xy) - shape(px - e.xy), shape(px + e.yx) - shape(px - e.yx));
+    vec2 dir = grad / max(length(grad), .0001);
+    /* Blend centre and radius of the nearest blobs so merged shapes bend without seams. */
+    float w0 = exp(-mainDist(px) / (R * .09));
+    float w1 = exp(-(length(px - dropA.xy) - dropA.z) / (R * .09));
+    float w2 = exp(-(length(px - dropB.xy) - dropB.z) / (R * .09));
+    float sum = w0 + w1 + w2;
+    vec2 ctr = (lens * w0 + dropA.xy * w1 + dropB.xy * w2) / sum;
+    float rad = (R * w0 + dropA.z * w1 + dropB.z * w2) / sum;
+    vec2 v = px - ctr;
+    float c = clamp(1. + d / rad, 0., 1.), edge = pow(c, 7.);
+    vec2 base = ctr + v * .70;
     vec3 g;
-    g.r = scene(lens + dir * rad * (.70 * c + .56 * e), 1.).r;
-    g.g = scene(lens + dir * rad * (.70 * c + .62 * e), 1.).g;
-    g.b = scene(lens + dir * rad * (.70 * c + .69 * e), 1.).b;
+    g.r = scene(base + dir * rad * .56 * edge, 1.).r;
+    g.g = scene(base + dir * rad * .62 * edge, 1.).g;
+    g.b = scene(base + dir * rad * .69 * edge, 1.).b;
     g *= 1.08 - .22 * pow(c, 3.);
     g += vec3(.012, .022, .042);
     float L = dot(dir, normalize(vec2(-.62, -.78)));
@@ -135,6 +159,7 @@ export function startLens(hero: HTMLElement): () => void {
   const U = (name: string) => gl.getUniformLocation(program, name);
   const uRes = U('res'), uLens = U('lens'), uR = U('R'), uT = U('t'), uHead = U('headA');
   const uScroll = U('scroll'), uNarrow = U('narrow'), uBeat = U('beat');
+  const uQuality = U('quality'), uReveal = U('reveal'), uDropA = U('dropA'), uDropB = U('dropB');
 
   const textures = ['tSoft', 'tSharp', 'tHead', 'tKeys'].map((name, unit) => {
     const texture = gl.createTexture();
@@ -164,21 +189,30 @@ export function startLens(hero: HTMLElement): () => void {
     return focus ? [W * 0.68, H * 0.5] : [W * 0.83, H * 0.4];
   };
 
+  /** Backing-store scale. Textures stay full size; only the drawn pixels shrink on slow GPUs. */
+  let quality = 1, slow = 0, frames = 0, spent = 0;
+  function resolution() {
+    canvas.width = Math.round(W * quality);
+    canvas.height = Math.round(H * quality);
+    gl!.viewport(0, 0, canvas.width, canvas.height);
+    gl!.uniform1f(uQuality, quality);
+  }
+
   function build() {
     const cssW = canvas.clientWidth, cssH = canvas.clientHeight;
     if (!cssW || !cssH) return;
     mobile = cssW < 700;
     const max = gl!.getParameter(gl!.MAX_TEXTURE_SIZE) as number;
-    S = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.6, max / cssW, max / cssH);
-    W = canvas.width = Math.round(cssW * S);
-    H = canvas.height = Math.round(cssH * S);
+    S = Math.min(window.devicePixelRatio || 1, 1.5, max / cssW, max / cssH);
+    W = Math.round(cssW * S);
+    H = Math.round(cssH * S);
     R0 = Math.min(cssW * (mobile ? 0.28 : 0.16), cssH * (mobile ? 0.15 : 0.27)) * S;
     // Narrow screens: the resting lens lives between the header and the headline.
     const headTop = words[0] ? words[0].getBoundingClientRect().top - intro.getBoundingClientRect().top : cssH * 0.5;
     const room = headTop - 20 - 76;
     restY = (76 + room / 2) * S;
     if (mobile) R0 = Math.max(48 * S, Math.min(R0, (room / 2) * S));
-    gl!.viewport(0, 0, W, H);
+    resolution();
     gl!.uniform2f(uRes, W, H);
     gl!.uniform1f(uNarrow, mobile ? 1 : 0);
 
@@ -255,6 +289,8 @@ export function startLens(hero: HTMLElement): () => void {
   let pos: [number, number] | null = null;
   const velocity: [number, number] = [0, 0];
   let visible = true, ready = false, dead = false, frameId = 0, timer = 0, last = 0, time = 0;
+  let progress = -1, born = still ? 1 : 0;
+  const drops = [{ x: 0, y: 0 }, { x: 0, y: 0 }];
 
   function frame(now: number) {
     frameId = 0;
@@ -262,8 +298,26 @@ export function startLens(hero: HTMLElement): () => void {
     const dt = Math.min((now - (last || now)) / 1000, 0.05);
     last = now;
     if (!still) time += dt;
+    born = Math.min(1, born + dt / 1.9);
+    const intro01 = 1 - Math.pow(1 - born, 3);
     const span = hero.offsetHeight - window.innerHeight;
-    const p = still || span <= 0 ? 0 : clamp(-hero.getBoundingClientRect().top / span);
+    const target = still || span <= 0 ? 0 : clamp(-hero.getBoundingClientRect().top / span);
+    // Ease towards the scroll position so wheel and touch steps never show.
+    progress = progress < 0 ? target : progress + (target - progress) * (1 - Math.exp(-dt * 10));
+    const p = progress;
+
+    // Drop the resolution once or twice if frames are consistently slow.
+    if (born >= 1 && dt > 0 && quality > 0.66 && slow < 2) {
+      spent += dt;
+      if (++frames === 45) {
+        if (spent / frames > 0.024) {
+          quality *= 0.8;
+          slow += 1;
+          resolution();
+        }
+        frames = spent = 0;
+      }
+    }
     const away = smooth(0.07, 0.22, p);
     const weights = [
       smooth(0.14, 0.24, p) * (1 - smooth(0.43, 0.51, p)),
@@ -280,14 +334,31 @@ export function startLens(hero: HTMLElement): () => void {
       x += (pointer[0] - x) * follow;
       y += (pointer[1] - y) * follow;
     }
-    pos ??= [x, y];
+    // Entrance: the lens starts large in the middle and settles into place.
+    pos ??= born < 1 ? [W * 0.52, H * 0.52] : [x, y];
     [x, y].forEach((target, i) => {
       velocity[i]! += ((target - pos![i]!) * 38 - velocity[i]! * 10) * dt;
       pos![i]! += velocity[i]! * dt;
     });
 
     gl!.uniform2f(uLens, pos[0], pos[1]);
-    gl!.uniform1f(uR, R0 * (1 + 0.55 * away * (mobile ? 0.4 : 1)));
+    const radius = R0 * (1 + 0.55 * away * (mobile ? 0.4 : 1)) * (1 + (1 - intro01) * 0.9);
+    gl!.uniform1f(uR, radius);
+    gl!.uniform1f(uReveal, intro01);
+    // Two droplets orbit with their own lag, so they stretch off the lens and merge back.
+    const orbit = [
+      { angle: time * 0.42 + 2.4, reach: 1.12 + 0.34 * Math.sin(time * 0.71), size: 0.27, follow: 5 },
+      { angle: -time * 0.31 + 5.3, reach: 1.28 + 0.3 * Math.sin(time * 0.53 + 2), size: 0.15, follow: 3.2 },
+    ];
+    orbit.forEach((o, i) => {
+      const reach = radius * o.reach * intro01 * (mobile ? 0.86 : 1);
+      const tx = pos![0] + Math.cos(o.angle) * reach, ty = pos![1] + Math.sin(o.angle) * reach * 0.82;
+      const drop = drops[i]!;
+      const k = still || born < 0.1 ? 1 : 1 - Math.exp(-dt * o.follow);
+      drop.x += (tx - drop.x) * k;
+      drop.y += (ty - drop.y) * k;
+      gl!.uniform3f(i === 0 ? uDropA : uDropB, drop.x, drop.y, radius * o.size);
+    });
     gl!.uniform1f(uT, time);
     gl!.uniform1f(uScroll, p);
     gl!.uniform1f(uHead, 1 - away);
@@ -318,6 +389,8 @@ export function startLens(hero: HTMLElement): () => void {
     const key = `${canvas.clientWidth}x${canvas.clientHeight}`;
     if (key === size) return;
     size = key;
+    quality = 1;
+    slow = frames = spent = 0;
     build();
     pos = null;
     ready = true;

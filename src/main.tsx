@@ -13,6 +13,7 @@ import SkillsSection from './components/SkillsSection';
 import { profile } from './data/profile';
 import { useLanguage } from './hooks/useLanguage';
 import { useGsapMotion } from './hooks/useGsapMotion';
+import { useSmoothScroll } from './hooks/useSmoothScroll';
 import { translations } from './i18n/translations';
 import './styles/index.css';
 
@@ -20,6 +21,7 @@ function App() {
   const { language, setLanguage } = useLanguage();
   const t = translations[language];
   const mainRef = useRef<HTMLElement>(null);
+  useSmoothScroll();
   useGsapMotion(mainRef, language);
 
   return (

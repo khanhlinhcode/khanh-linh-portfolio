@@ -1,13 +1,29 @@
 .projects > .section:first-child { padding-bottom: 0; }
 
 /* Chapters keep their own colour field in both themes. */
-.chapter { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: center; min-height: 100svh; padding: 96px var(--edge); }
-.chapter[data-chapter='certchain'] { --line: rgba(255, 255, 255, 0.18); --accent: #8be4ff; background: #06262e; color: #f2efe8; }
-.chapter[data-chapter='nlp-academic-search-rag-engine'] { --line: rgba(30, 24, 18, 0.2); --accent: #6d2531; background: #ece7da; color: #1d1a17; }
-.chapter[data-chapter='farta-market'] { --line: rgba(255, 255, 255, 0.18); --accent: #a9f0c8; background: #103327; color: #f2efe8; }
-.shot { justify-self: center; width: 100%; }
-.shot img { width: 100%; border-radius: 20px; box-shadow: 0 60px 90px -30px rgba(0, 0, 0, 0.55), 0 20px 40px -20px rgba(0, 0, 0, 0.4); }
-.chapter[data-chapter='certchain'] .shot { max-width: 560px; }
+.chapter { position: relative; display: grid; align-items: center; min-height: 100svh; padding: 92px var(--edge) 48px; border-radius: 40px 40px 0 0; box-shadow: 0 -30px 60px -30px rgba(0, 0, 0, 0.55); overflow: clip; }
+.chapter-inner { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 4vw, 64px); align-items: center; width: 100%; max-width: 1560px; margin: 0 auto; transform-origin: 50% 30%; }
+.chapter-shade { position: absolute; inset: 0; background: #02040a; opacity: 0; pointer-events: none; }
+.chapter[data-chapter='certchain'] { --line: rgba(255, 255, 255, 0.18); --accent: #8be4ff; background: radial-gradient(70% 80% at 76% 42%, #0f5163 0%, #07303b 45%, #041a21 100%); color: #f2efe8; }
+.chapter[data-chapter='nlp-academic-search-rag-engine'] { --line: rgba(30, 24, 18, 0.2); --accent: #6d2531; background: radial-gradient(70% 80% at 76% 42%, #fffaf0 0%, #ede7d9 50%, #ddd3bf 100%); color: #1d1a17; }
+.chapter[data-chapter='farta-market'] { --line: rgba(255, 255, 255, 0.18); --accent: #a9f0c8; background: radial-gradient(70% 80% at 76% 42%, #23694e 0%, #113a2c 48%, #081f18 100%); color: #f2efe8; }
+
+/* Browser window plus phone, layered in depth. */
+.showcase { position: relative; width: 100%; padding: 0 0 7% 0; }
+.showcase-tilt { position: relative; }
+.window { position: relative; z-index: 1; }
+.window { width: 85%; overflow: hidden; border-radius: 16px; background: #14171f; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 70px 100px -40px rgba(0, 0, 0, 0.65), 0 30px 50px -30px rgba(0, 0, 0, 0.5); }
+.chapter .project-card h3 { font-size: clamp(32px, 3.5vw, 56px); line-height: 1.06; letter-spacing: -0.035em; }
+.chapter .project-card > p { font-size: clamp(16px, 1.15vw, 18px); }
+.chapter .project-details { margin-top: 14px; }
+.window-bar { display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; background: linear-gradient(#2a2f3b, #1d212b); }
+.window-bar i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.window-bar i:nth-child(2) { background: #febc2e; }
+.window-bar i:nth-child(3) { background: #28c840; }
+.window-bar span { margin: 0 auto; padding: 2px 18px; overflow: hidden; border-radius: 7px; background: rgba(255, 255, 255, 0.08); color: #b9c0ce; font-size: 12px; white-space: nowrap; text-overflow: ellipsis; transform: translateX(-26px); }
+.window > img { width: 100%; }
+.phone { position: absolute; z-index: 2; right: 0; bottom: -7%; width: 23%; padding: 1%; border-radius: 13% / 6%; background: linear-gradient(145deg, #7b8190 0%, #181a20 22%, #0c0d11 70%, #4a4f5c 100%); box-shadow: 0 50px 70px -25px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
+.phone img { width: 100%; border-radius: 10.5% / 4.9%; }
 
 .project-topline { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; opacity: 0.8; }
 .project-label-stack { display: flex; flex-wrap: wrap; gap: 4px 14px; }
@@ -31,7 +47,7 @@
 .project-group + .project-group { margin-top: 56px; }
 .project-group-title { margin-bottom: 20px; color: var(--muted); font-size: 18px; font-weight: 600; }
 .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
-.projects-grid .project-card { padding: clamp(22px, 3vw, 36px); border-radius: 28px; background: var(--surface); }
+.projects-grid .project-card { padding: clamp(22px, 3vw, 36px); border-radius: 28px; background: radial-gradient(420px circle at var(--mx, -400px) var(--my, -400px), color-mix(in srgb, var(--accent) 14%, transparent), transparent 65%), var(--surface); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 0 1px var(--line); }
 .projects-grid .project-card h3 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; letter-spacing: -0.025em; }
 .projects-grid .project-card > p { font-size: 16px; }
 
@@ -42,6 +58,7 @@
 .live-project-card { --stack-opacity: 1; --stack-scale: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 32px; background: var(--surface); text-decoration: none; }
 .live-project-visual { position: relative; min-height: 240px; overflow: hidden; background: #0b0f1a; }
 .live-project-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.live-project-card--blockchain .live-project-visual img { object-fit: contain; object-position: center; padding: 28px; }
 .live-project-content { display: flex; flex-direction: column; padding: clamp(22px, 2.6vw, 38px); }
 .live-project-meta { color: var(--muted); font-size: 14px; }
 .live-project-content h3 { margin-top: 6px; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.1; letter-spacing: -0.03em; }
@@ -63,7 +80,10 @@
 }
 
 @media (max-width: 860px) {
-  .chapter { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 72px; }
-  .projects-grid, .live-project-card { grid-template-columns: minmax(0, 1fr); }
+  .chapter { min-height: 0; padding-block: 72px; border-radius: 28px 28px 0 0; }
+  .chapter-inner, .projects-grid, .live-project-card { grid-template-columns: minmax(0, 1fr); }
+  .window-bar { height: 26px; }
+  .window-bar i { width: 8px; height: 8px; }
+  .window-bar span { font-size: 10px; transform: none; }
   .live-project-visual { min-height: 0; aspect-ratio: 16 / 10; }
 }

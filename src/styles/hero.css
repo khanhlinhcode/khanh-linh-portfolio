@@ -18,6 +18,8 @@
 .hero-who strong { display: block; margin-bottom: 4px; font-weight: 600; }
 .hero-who p { color: #aeb7c9; }
 .hero-who .hero-status { display: flex; align-items: center; gap: 9px; margin-top: 10px; color: var(--ivory); }
+.has-lens .hero-under { animation: hero-rise 1s 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) backwards; }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(26px); } }
 .status-dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 12px #3ddc84; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .hero-actions .primary { background: var(--ivory); color: var(--ink); }

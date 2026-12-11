@@ -43,7 +43,7 @@ export default function LiveProjectsSection({ language, t }: { language: Languag
                   target="_blank"
                 >
                   <div className="live-project-visual">
-                    <img src={media.src} width={media.width} height={media.height} alt={media.alt[language]} loading="lazy" />
+                    <img {...media.desktop} alt={media.alt[language]} loading="lazy" decoding="async" />
                   </div>
 
                   <div className="live-project-content">

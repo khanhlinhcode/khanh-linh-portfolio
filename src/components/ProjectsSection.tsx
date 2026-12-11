@@ -1,4 +1,5 @@
 import { projectMedia } from '../data/projectMedia';
+import DeviceShowcase from './DeviceShowcase';
 import { projects, type ProjectId } from '../data/projects';
 import type { Language, TranslationDictionary } from '../i18n/translations';
 import ProjectCard from './ProjectCard';
@@ -13,19 +14,22 @@ export default function ProjectsSection({ language, t }: { language: Language; t
       <div className="section">
         <SectionTitle {...t.sections.projects} />
       </div>
+      <div className="chapters">
       {CHAPTERS.map((id) => {
         const project = projects.find((item) => item.id === id)!;
         const media = projectMedia[id]!;
 
         return (
           <div className="chapter" data-chapter={id} key={id}>
-            <ProjectCard project={project} t={t} />
-            <figure className="shot">
-              <img src={media.src} width={media.width} height={media.height} alt={media.alt[language]} loading="lazy" />
-            </figure>
+            <div className="chapter-inner">
+              <ProjectCard project={project} t={t} />
+              <DeviceShowcase media={media} language={language} />
+            </div>
+            <span className="chapter-shade" aria-hidden="true" />
           </div>
         );
       })}
+      </div>
       <div className="section more-work">
         <h3 className="more-work-title">{t.moreWorkTitle}</h3>
         {(['ai', 'engineering'] as const).map((group) => (
