@@ -6,7 +6,7 @@ const phone = (src: string): Shot => ({ src, width: 600, height: 1299 });
 
 const certchain: Media = {
   domain: 'n-xi-pink.vercel.app',
-  desktop: { src: '/projects/certchain.webp', width: 1228, height: 853 },
+  desktop: { src: '/projects/certchain.webp', width: 1600, height: 1000 },
   mobile: phone('/projects/certchain-mobile.webp'),
   alt: { en: 'CertChain certificate verification', vi: 'Xác thực chứng chỉ trên CertChain' },
 };

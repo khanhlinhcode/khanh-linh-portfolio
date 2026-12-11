@@ -10,83 +10,99 @@ const FS = `
 precision highp float;
 uniform vec2 res, lens;
 uniform float R, t, headA, scroll, narrow, quality, reveal;
-uniform vec3 dropA, dropB;
 uniform vec3 beat;
 uniform sampler2D tSoft, tSharp, tHead, tKeys;
+
+/* A thin gold orbit around the lens. Returns brightness; p is in lens-local, tilted space. */
+vec2 orbitSpace(vec2 px){
+  float a = -.30 + .05 * sin(t * .23);
+  vec2 v = px - lens;
+  return mat2(cos(a), -sin(a), sin(a), cos(a)) * v;
+}
+float orbit(vec2 p){
+  vec2 radii = vec2(R * 1.44, R * .42);
+  float k = length(p / radii);
+  float d = (k - 1.) * length(p) / max(k, .001);
+  float ang = atan(p.y / radii.y, p.x / radii.x + .0001);
+  float glint = pow(.5 + .5 * cos(ang - t * .55), 6.);
+  float w = max(res.x, res.y) / 1400.;
+  return exp(-pow(d / (w * .9), 2.)) * (.34 + .9 * glint) + exp(-pow(d / (w * 7.), 2.)) * glint * .22;
+}
+
 vec3 scene(vec2 px, float focus){
+  vec2 n = px / res;
   float m = min(res.x, res.y);
-  vec2 q = (px - res * vec2(.68, .40)) / m;
-  vec2 q2 = (px - res * vec2(.16 + .05 * sin(t * .17), .92)) / m;
-  vec3 col = vec3(.019, .027, .051);
-  col += vec3(.07, .16, .40) * exp(-dot(q, q) * 2.6);
-  col += vec3(.02, .17, .23) * exp(-dot(q2, q2) * 3.4);
-  col += vec3(.30, .42, .70) * exp(-dot(q, q) * 38.) * .55;
+  vec3 col = mix(vec3(.052, .030, .021), vec3(.030, .017, .013), n.y);
+  /* Warm key light behind the lens, wine fill from below left. */
+  vec2 q = (px - mix(res * vec2(.76, .34), lens, .55)) / m;
+  col += (vec3(.46, .20, .055) * exp(-dot(q, q) * 3.4) + vec3(.90, .58, .28) * exp(-dot(q, q) * 26.) * .30) * (1. - .66 * focus);
+  vec2 q2 = (px - res * vec2(.10 + .05 * sin(t * .15), .96)) / m;
+  col += vec3(.30, .050, .062) * exp(-dot(q2, q2) * 2.2);
+  /* Two slow silk ribbons of light. */
+  for (int i = 0; i < 2; i++) {
+    float f = float(i);
+    float y = .74 + .13 * f + .085 * sin(n.x * (2.9 + f) + t * (.17 - .05 * f) + f * 2.) + .035 * sin(n.x * 7.1 - t * .11 + f);
+    float d = (n.y - y - scroll * .10) / (.050 - .018 * f);
+    col += vec3(.80, .36, .13) * exp(-d * d) * .13 + vec3(1., .78, .48) * exp(-d * d * 55.) * .13 * smoothstep(.0, .6, n.x);
+  }
   vec2 drift = vec2(sin(t * .11) * 9., cos(t * .13) * 7. - scroll * res.y * .12);
   vec2 uv = fract((px + drift) / res);
   float soft = texture2D(tSoft, uv).a, sharp = texture2D(tSharp, uv).a;
-  col += vec3(.36, .47, .72) * soft * .55 * (1. - focus);
+  col += vec3(.98, .66, .40) * soft * .34 * (1. - focus);
   float busy = clamp(beat.x + beat.y + beat.z, 0., 1.);
-  col = mix(col, vec3(.80, .91, 1.), sharp * focus * mix(.78, .14, busy));
-  vec2 n = px / res;
-  float quiet = mix((1. - smoothstep(.12, .62, n.x)) * smoothstep(.45, .78, n.y), smoothstep(.40, .70, n.y), narrow);
-  col = mix(col, vec3(.018, .028, .055), quiet * .66 * (1. - focus));
+  col = mix(col, vec3(1., .90, .76), sharp * focus * mix(.62, .10, busy));
+  float quiet = mix((1. - smoothstep(.14, .66, n.x)) * smoothstep(.40, .76, n.y), smoothstep(.40, .70, n.y), narrow);
+  col = mix(col, vec3(.034, .019, .014), quiet * .60 * (1. - focus));
+  vec2 o = orbitSpace(px);
+  col += vec3(1., .76, .44) * orbit(o) * (1. - smoothstep(-2., 2., o.y)) * .62;
   float key = clamp(dot(texture2D(tKeys, px / res).rgb, beat), 0., 1.);
-  col = mix(col, vec3(.56, .90, 1.), key * mix(.07, 1., focus));
-  float wipe = smoothstep(0., .22, reveal * 1.35 - px.x / res.x);
-  col = mix(col, vec3(.949, .937, .910), texture2D(tHead, px / res).a * headA * wipe);
+  col = mix(col, vec3(1., .80, .50), key * mix(.06, 1., focus));
+  float wipe = smoothstep(0., .22, reveal * 1.35 - n.x);
+  col = mix(col, vec3(.972, .942, .902), texture2D(tHead, n).a * headA * wipe);
   return col;
 }
-/* Liquid shape: the lens and two droplets joined with a smooth minimum. */
-float smin(float a, float b, float k){
-  float h = clamp(.5 + .5 * (b - a) / k, 0., 1.);
-  return mix(b, a, h) - k * h * (1. - h);
-}
-float mainDist(vec2 p){
-  vec2 v = p - lens;
-  float ang = atan(v.y, v.x + .0001);
-  return length(v) - R * (1. + .016 * sin(ang * 3. + t * 1.1) + .009 * sin(ang * 5. - t * .8));
-}
-float shape(vec2 p){
-  float k = R * .30;
-  return smin(smin(mainDist(p), length(p - dropA.xy) - dropA.z, k), length(p - dropB.xy) - dropB.z, k);
-}
+
 void main(){
   vec2 px = vec2(gl_FragCoord.x, res.y * quality - gl_FragCoord.y) / quality;
-  float d = shape(px);
-  float inside = 1. - smoothstep(-1.5, .8, d);
-  float shadow = exp(-pow(max(shape(px - vec2(R * .07, R * .17)) + R * .14, 0.) / (R * .22), 2.));
-  vec3 outCol = vec3(0.);
-  if (inside < 1.) outCol = scene(px, 0.) * (1. - .34 * shadow);
-  vec3 col = outCol;
-  if (inside > 0.) {
-    vec2 e = vec2(1.5, 0.);
-    vec2 grad = vec2(shape(px + e.xy) - shape(px - e.xy), shape(px + e.yx) - shape(px - e.yx));
-    vec2 dir = grad / max(length(grad), .0001);
-    /* Blend centre and radius of the nearest blobs so merged shapes bend without seams. */
-    float w0 = exp(-mainDist(px) / (R * .09));
-    float w1 = exp(-(length(px - dropA.xy) - dropA.z) / (R * .09));
-    float w2 = exp(-(length(px - dropB.xy) - dropB.z) / (R * .09));
-    float sum = w0 + w1 + w2;
-    vec2 ctr = (lens * w0 + dropA.xy * w1 + dropB.xy * w2) / sum;
-    float rad = (R * w0 + dropA.z * w1 + dropB.z * w2) / sum;
-    vec2 v = px - ctr;
-    float c = clamp(1. + d / rad, 0., 1.), edge = pow(c, 7.);
-    vec2 base = ctr + v * .70;
-    vec3 g;
-    g.r = scene(base + dir * rad * .56 * edge, 1.).r;
-    g.g = scene(base + dir * rad * .62 * edge, 1.).g;
-    g.b = scene(base + dir * rad * .69 * edge, 1.).b;
-    g *= 1.08 - .22 * pow(c, 3.);
-    g += vec3(.012, .022, .042);
-    float L = dot(dir, normalize(vec2(-.62, -.78)));
-    g += vec3(.72, .86, 1.) * pow(c, 22.) * (.16 + .84 * pow(max(L, 0.), 3.) + .5 * pow(max(-L, 0.), 4.));
-    float arc = smoothstep(.74, .86, c) * (1. - smoothstep(.88, .97, c));
-    g += vec3(.9, .96, 1.) * arc * pow(max(L, 0.), 9.) * .62;
-    g += vec3(.35, .75, 1.) * smoothstep(.45, .96, c) * pow(max(-L, 0.), 2.) * .17;
-    vec2 h = (v - vec2(-.34, -.44) * rad) / (rad * .13);
-    g += vec3(1.) * exp(-dot(h * vec2(1., 2.1), h * vec2(1., 2.1))) * .30;
-    col = mix(outCol, g, inside);
+  vec2 v = px - lens;
+  float len = length(v);
+  vec2 dir = v / max(len, .001);
+  float inside = 1. - smoothstep(R - 1.4, R + .6, len);
+  vec3 col = vec3(0.);
+  if (inside < 1.) {
+    col = scene(px, 0.);
+    /* Soft shadow, a warm halo and the light the glass focuses underneath. */
+    float shade = exp(-pow(max(length(v - vec2(R * .08, R * .18)) - R * .88, 0.) / (R * .24), 2.));
+    col *= 1. - .30 * shade;
+    col += vec3(1., .56, .22) * exp(-pow((len - R) / (R * .24), 2.)) * .085;
+    vec2 pool = (v - vec2(R * .46, R * 1.24)) / vec2(R * .50, R * .13);
+    col += vec3(1., .66, .32) * exp(-dot(pool, pool)) * .20;
   }
+  if (inside > 0.) {
+    float c = clamp(len / R, 0., 1.), edge = pow(c, 6.);
+    vec2 base = lens + v * .72;
+    vec3 g;
+    g.r = scene(base + dir * R * .50 * edge, 1.).r;
+    g.g = scene(base + dir * R * .565 * edge, 1.).g;
+    g.b = scene(base + dir * R * .64 * edge, 1.).b;
+    g *= mix(1.04, .58, pow(c, 4.)) * vec3(1.04, .99, .93) * mix(.74, 1.14, smoothstep(-R, R, v.y));
+    float L = dot(dir, normalize(vec2(-.60, -.80)));
+    /* Light pooling opposite the key, the way a solid glass ball focuses it. */
+    vec2 ca = mat2(.80, .60, -.60, .80) * (v - vec2(.30, .42) * R);
+    ca /= vec2(R * .44, R * .23);
+    g += vec3(1., .62, .28) * exp(-dot(ca, ca)) * .52;
+    g += vec3(1., .74, .46) * pow(c, 15.) * (.20 + .72 * pow(max(L, 0.), 2.) + .80 * pow(max(-L, 0.), 3.));
+    g += vec3(1., .93, .82) * exp(-pow((len - R + 1.8) / 1.3, 2.)) * (.22 + .55 * abs(L));
+    float soft1 = smoothstep(.66, .82, c) * (1. - smoothstep(.84, .95, c));
+    g += vec3(1., .95, .88) * soft1 * pow(max(L, 0.), 7.) * .74;
+    vec2 h1 = (v - vec2(-.40, -.47) * R) / (R * .060);
+    g += vec3(1., .98, .94) * exp(-dot(h1, h1)) * .66;
+    vec2 h2 = (v - vec2(-.24, -.60) * R) / (R * .034);
+    g += vec3(1., .96, .90) * exp(-dot(h2, h2)) * .26;
+    col = mix(col, g, inside);
+  }
+  vec2 o = orbitSpace(px);
+  col += vec3(1., .80, .50) * orbit(o) * smoothstep(-2., 2., o.y) * .85;
   col += (fract(sin(dot(px, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 140.;
   gl_FragColor = vec4(col, 1.);
 }`;
@@ -159,7 +175,7 @@ export function startLens(hero: HTMLElement): () => void {
   const U = (name: string) => gl.getUniformLocation(program, name);
   const uRes = U('res'), uLens = U('lens'), uR = U('R'), uT = U('t'), uHead = U('headA');
   const uScroll = U('scroll'), uNarrow = U('narrow'), uBeat = U('beat');
-  const uQuality = U('quality'), uReveal = U('reveal'), uDropA = U('dropA'), uDropB = U('dropB');
+  const uQuality = U('quality'), uReveal = U('reveal');
 
   const textures = ['tSoft', 'tSharp', 'tHead', 'tKeys'].map((name, unit) => {
     const texture = gl.createTexture();
@@ -176,7 +192,7 @@ export function startLens(hero: HTMLElement): () => void {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
   };
 
-  let W = 0, H = 0, S = 1, R0 = 0, restY = 0, mobile = false, size = '';
+  let W = 0, H = 0, S = 1, R0 = 0, restX = 0, restY = 0, mobile = false, size = '';
   const surface = (w = W, h = H) => {
     const c = document.createElement('canvas');
     c.width = Math.max(1, w);
@@ -185,8 +201,8 @@ export function startLens(hero: HTMLElement): () => void {
   };
   /** Resting position: stage 0 sits beside the headline, stage 1 holds the focus areas. */
   const home = (focus: boolean): [number, number] => {
-    if (mobile) return focus ? [W * 0.5, H * 0.34] : [W * 0.66, restY];
-    return focus ? [W * 0.68, H * 0.5] : [W * 0.83, H * 0.4];
+    if (focus) return mobile ? [W * 0.5, H * 0.34] : [W * 0.68, H * 0.5];
+    return [restX, restY];
   };
 
   /** Backing-store scale. Textures stay full size; only the drawn pixels shrink on slow GPUs. */
@@ -206,12 +222,18 @@ export function startLens(hero: HTMLElement): () => void {
     S = Math.min(window.devicePixelRatio || 1, 1.5, max / cssW, max / cssH);
     W = Math.round(cssW * S);
     H = Math.round(cssH * S);
-    R0 = Math.min(cssW * (mobile ? 0.28 : 0.16), cssH * (mobile ? 0.15 : 0.27)) * S;
-    // Narrow screens: the resting lens lives between the header and the headline.
-    const headTop = words[0] ? words[0].getBoundingClientRect().top - intro.getBoundingClientRect().top : cssH * 0.5;
-    const room = headTop - 20 - 76;
-    restY = (76 + room / 2) * S;
-    if (mobile) R0 = Math.max(48 * S, Math.min(R0, (room / 2) * S));
+    // The resting lens never covers the headline: it sits beside it, or above it on narrow screens.
+    const introBox = intro.getBoundingClientRect();
+    const boxes = words.map((word) => word.getBoundingClientRect());
+    const headRight = Math.max(0, ...boxes.map((box) => box.right - introBox.left));
+    const headTop = boxes[0] ? boxes[0].top - introBox.top : cssH * 0.5;
+    const free = cssW - headRight - 24;
+    const beside = !mobile && free >= 250;
+    const room = headTop - 20 - 80;
+    const radius = beside ? Math.min(cssH * 0.26, (free * 0.5) / 1.12, 270) : Math.max(46, Math.min(cssW * 0.24, room / 2, 170));
+    R0 = radius * S;
+    restX = (beside ? headRight + 24 + free * 0.48 : cssW * (mobile ? 0.62 : 0.72)) * S;
+    restY = (beside ? cssH * 0.43 : 80 + room / 2) * S;
     resolution();
     gl!.uniform2f(uRes, W, H);
     gl!.uniform1f(uNarrow, mobile ? 1 : 0);
@@ -220,15 +242,15 @@ export function startLens(hero: HTMLElement): () => void {
     const sharp = surface(), a = sharp.getContext('2d')!;
     let seed = 7;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const row = 34 * S;
+    const row = 52 * S;
     for (let y = row; y < H - row / 2; y += row) {
       let x = -rnd() * 120 * S;
       while (x < W) {
         const word = TERMS[Math.floor(rnd() * TERMS.length)]!;
-        a.font = `500 ${(11 + rnd() * rnd() * 12) * S}px ${FONT}`;
+        a.font = `500 ${(12 + rnd() * rnd() * 13) * S}px ${FONT}`;
         a.fillStyle = `rgba(255,255,255,${0.25 + rnd() * 0.75})`;
         a.fillText(word, x, y + (rnd() - 0.5) * row * 0.5);
-        x += a.measureText(word).width + (36 + rnd() * 90) * S;
+        x += a.measureText(word).width + (70 + rnd() * 150) * S;
       }
     }
     // Blur by downscaling: works in every browser, unlike ctx.filter.
@@ -239,6 +261,16 @@ export function startLens(hero: HTMLElement): () => void {
     b.globalAlpha = 0.55;
     b.drawImage(small, 0, 0, W, H);
     b.drawImage(tiny, 0, 0, W, H);
+    for (let i = 0; i < (mobile ? 22 : 46); i += 1) {
+      const x = rnd() * W, y = rnd() * H, r = (3 + rnd() * rnd() * 30) * S;
+      const glow = b.createRadialGradient(x, y, 0, x, y, r);
+      const alpha = 0.10 + rnd() * 0.30;
+      glow.addColorStop(0, `rgba(255,255,255,${alpha})`);
+      glow.addColorStop(0.72, `rgba(255,255,255,${alpha * 0.8})`);
+      glow.addColorStop(1, 'rgba(255,255,255,0)');
+      b.fillStyle = glow;
+      b.fillRect(x - r, y - r, r * 2, r * 2);
+    }
     upload(0, soft);
     upload(1, sharp);
 
@@ -290,7 +322,6 @@ export function startLens(hero: HTMLElement): () => void {
   const velocity: [number, number] = [0, 0];
   let visible = true, ready = false, dead = false, frameId = 0, timer = 0, last = 0, time = 0;
   let progress = -1, born = still ? 1 : 0;
-  const drops = [{ x: 0, y: 0 }, { x: 0, y: 0 }];
 
   function frame(now: number) {
     frameId = 0;
@@ -326,11 +357,11 @@ export function startLens(hero: HTMLElement): () => void {
     ];
 
     const from = home(false), to = home(true);
-    const drift = mobile ? 0.35 : 1;
+    const drift = mobile ? 0.3 : 0.55;
     let x = from[0] + (to[0] - from[0]) * away + Math.sin(time * 0.45) * 22 * S * drift;
     let y = from[1] + (to[1] - from[1]) * away + Math.sin(time * 0.62) * 16 * S * drift;
     if (pointer) {
-      const follow = 0.9 - 0.55 * away;
+      const follow = 0.16 + 0.12 * away;
       x += (pointer[0] - x) * follow;
       y += (pointer[1] - y) * follow;
     }
@@ -345,20 +376,6 @@ export function startLens(hero: HTMLElement): () => void {
     const radius = R0 * (1 + 0.55 * away * (mobile ? 0.4 : 1)) * (1 + (1 - intro01) * 0.9);
     gl!.uniform1f(uR, radius);
     gl!.uniform1f(uReveal, intro01);
-    // Two droplets orbit with their own lag, so they stretch off the lens and merge back.
-    const orbit = [
-      { angle: time * 0.42 + 2.4, reach: 1.12 + 0.34 * Math.sin(time * 0.71), size: 0.27, follow: 5 },
-      { angle: -time * 0.31 + 5.3, reach: 1.28 + 0.3 * Math.sin(time * 0.53 + 2), size: 0.15, follow: 3.2 },
-    ];
-    orbit.forEach((o, i) => {
-      const reach = radius * o.reach * intro01 * (mobile ? 0.86 : 1);
-      const tx = pos![0] + Math.cos(o.angle) * reach, ty = pos![1] + Math.sin(o.angle) * reach * 0.82;
-      const drop = drops[i]!;
-      const k = still || born < 0.1 ? 1 : 1 - Math.exp(-dt * o.follow);
-      drop.x += (tx - drop.x) * k;
-      drop.y += (ty - drop.y) * k;
-      gl!.uniform3f(i === 0 ? uDropA : uDropB, drop.x, drop.y, radius * o.size);
-    });
     gl!.uniform1f(uT, time);
     gl!.uniform1f(uScroll, p);
     gl!.uniform1f(uHead, 1 - away);
