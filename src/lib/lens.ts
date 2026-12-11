@@ -32,33 +32,33 @@ float orbit(vec2 p){
 vec3 scene(vec2 px, float focus){
   vec2 n = px / res;
   float m = min(res.x, res.y);
-  vec3 col = mix(vec3(.052, .030, .021), vec3(.030, .017, .013), n.y);
+  vec3 col = mix(vec3(.026, .042, .100), vec3(.013, .020, .052), n.y);
   /* Warm key light behind the lens, wine fill from below left. */
   vec2 q = (px - mix(res * vec2(.76, .34), lens, .55)) / m;
-  col += (vec3(.46, .20, .055) * exp(-dot(q, q) * 3.4) + vec3(.90, .58, .28) * exp(-dot(q, q) * 26.) * .30) * (1. - .66 * focus);
+  col += (vec3(.048, .118, .320) * exp(-dot(q, q) * 3.4) + vec3(.94, .76, .44) * exp(-dot(q, q) * 17.) * .30) * (1. - .66 * focus);
   vec2 q2 = (px - res * vec2(.10 + .05 * sin(t * .15), .96)) / m;
-  col += vec3(.30, .050, .062) * exp(-dot(q2, q2) * 2.2);
+  col += vec3(.33, .022, .080) * exp(-dot(q2, q2) * 3.0);
   /* Two slow silk ribbons of light. */
   for (int i = 0; i < 2; i++) {
     float f = float(i);
     float y = .74 + .13 * f + .085 * sin(n.x * (2.9 + f) + t * (.17 - .05 * f) + f * 2.) + .035 * sin(n.x * 7.1 - t * .11 + f);
     float d = (n.y - y - scroll * .10) / (.050 - .018 * f);
-    col += vec3(.80, .36, .13) * exp(-d * d) * .13 + vec3(1., .78, .48) * exp(-d * d * 55.) * .13 * smoothstep(.0, .6, n.x);
+    col += mix(vec3(.80, .58, .24), vec3(.52, .05, .15), f) * exp(-d * d) * .15 + vec3(1., .84, .56) * exp(-d * d * 55.) * .13 * smoothstep(.0, .6, n.x);
   }
   vec2 drift = vec2(sin(t * .11) * 9., cos(t * .13) * 7. - scroll * res.y * .12);
   vec2 uv = fract((px + drift) / res);
   float soft = texture2D(tSoft, uv).a, sharp = texture2D(tSharp, uv).a;
-  col += vec3(.98, .66, .40) * soft * .34 * (1. - focus);
+  col += vec3(.78, .74, .82) * soft * .28 * (1. - focus);
   float busy = clamp(beat.x + beat.y + beat.z, 0., 1.);
-  col = mix(col, vec3(1., .90, .76), sharp * focus * mix(.62, .10, busy));
+  col = mix(col, vec3(1., .92, .78), sharp * focus * mix(.62, .10, busy));
   float quiet = mix((1. - smoothstep(.14, .66, n.x)) * smoothstep(.40, .76, n.y), smoothstep(.40, .70, n.y), narrow);
-  col = mix(col, vec3(.034, .019, .014), quiet * .60 * (1. - focus));
+  col = mix(col, vec3(.016, .024, .062), quiet * .60 * (1. - focus));
   vec2 o = orbitSpace(px);
-  col += vec3(1., .76, .44) * orbit(o) * (1. - smoothstep(-2., 2., o.y)) * .62;
+  col += vec3(.98, .80, .48) * orbit(o) * (1. - smoothstep(-2., 2., o.y)) * .62;
   float key = clamp(dot(texture2D(tKeys, px / res).rgb, beat), 0., 1.);
-  col = mix(col, vec3(1., .80, .50), key * mix(.06, 1., focus));
+  col = mix(col, vec3(1., .84, .55), key * mix(.06, 1., focus));
   float wipe = smoothstep(0., .22, reveal * 1.35 - n.x);
-  col = mix(col, vec3(.972, .942, .902), texture2D(tHead, n).a * headA * wipe);
+  col = mix(col, vec3(.962, .942, .902), texture2D(tHead, n).a * headA * wipe);
   return col;
 }
 
@@ -74,9 +74,9 @@ void main(){
     /* Soft shadow, a warm halo and the light the glass focuses underneath. */
     float shade = exp(-pow(max(length(v - vec2(R * .08, R * .18)) - R * .88, 0.) / (R * .24), 2.));
     col *= 1. - .30 * shade;
-    col += vec3(1., .56, .22) * exp(-pow((len - R) / (R * .24), 2.)) * .085;
+    col += vec3(.82, .58, .30) * exp(-pow((len - R) / (R * .24), 2.)) * .085;
     vec2 pool = (v - vec2(R * .46, R * 1.24)) / vec2(R * .50, R * .13);
-    col += vec3(1., .66, .32) * exp(-dot(pool, pool)) * .20;
+    col += vec3(1., .74, .40) * exp(-dot(pool, pool)) * .20;
   }
   if (inside > 0.) {
     float c = clamp(len / R, 0., 1.), edge = pow(c, 6.);
@@ -85,13 +85,13 @@ void main(){
     g.r = scene(base + dir * R * .50 * edge, 1.).r;
     g.g = scene(base + dir * R * .565 * edge, 1.).g;
     g.b = scene(base + dir * R * .64 * edge, 1.).b;
-    g *= mix(1.04, .58, pow(c, 4.)) * vec3(1.04, .99, .93) * mix(.74, 1.14, smoothstep(-R, R, v.y));
+    g *= mix(1.04, .58, pow(c, 4.)) * vec3(.96, .99, 1.10) * mix(.74, 1.14, smoothstep(-R, R, v.y));
     float L = dot(dir, normalize(vec2(-.60, -.80)));
     /* Light pooling opposite the key, the way a solid glass ball focuses it. */
     vec2 ca = mat2(.80, .60, -.60, .80) * (v - vec2(.30, .42) * R);
     ca /= vec2(R * .44, R * .23);
-    g += vec3(1., .62, .28) * exp(-dot(ca, ca)) * .52;
-    g += vec3(1., .74, .46) * pow(c, 15.) * (.20 + .72 * pow(max(L, 0.), 2.) + .80 * pow(max(-L, 0.), 3.));
+    g += vec3(.95, .62, .30) * exp(-dot(ca, ca)) * .44;
+    g += pow(c, 15.) * (vec3(1., .80, .52) * (.20 + .72 * pow(max(L, 0.), 2.)) + vec3(.44, .62, 1.) * (1.05 * pow(max(-L, 0.), 2.)));
     g += vec3(1., .93, .82) * exp(-pow((len - R + 1.8) / 1.3, 2.)) * (.22 + .55 * abs(L));
     float soft1 = smoothstep(.66, .82, c) * (1. - smoothstep(.84, .95, c));
     g += vec3(1., .95, .88) * soft1 * pow(max(L, 0.), 7.) * .74;
@@ -102,7 +102,7 @@ void main(){
     col = mix(col, g, inside);
   }
   vec2 o = orbitSpace(px);
-  col += vec3(1., .80, .50) * orbit(o) * smoothstep(-2., 2., o.y) * .85;
+  col += vec3(1., .84, .55) * orbit(o) * smoothstep(-2., 2., o.y) * .85;
   col += (fract(sin(dot(px, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 140.;
   gl_FragColor = vec4(col, 1.);
 }`;

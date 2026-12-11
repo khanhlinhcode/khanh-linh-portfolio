@@ -5,7 +5,7 @@
  */
 .hero { position: relative; color: var(--ivory); }
 .hero :focus-visible { outline-color: var(--gold); }
-.hero-stage { position: relative; overflow: hidden; background: radial-gradient(60% 55% at 68% 40%, #4a240d 0%, #1f0f08 46%, var(--ink) 82%); }
+.hero-stage { position: relative; overflow: hidden; background: radial-gradient(60% 55% at 68% 40%, #17285a 0%, #0c1436 46%, var(--ink) 82%); }
 .hero-canvas { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 100svh; opacity: 0; transition: opacity 0.7s; }
 .has-lens .hero-canvas { opacity: 1; }
 .hero-intro { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding: calc(var(--header-height) + 16px) var(--edge) 40px; pointer-events: none; }
@@ -16,18 +16,18 @@
 .hero-under { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; margin-top: clamp(22px, 4.5svh, 48px); pointer-events: auto; }
 .hero-who { max-width: 46ch; font-size: 16px; }
 .hero-who strong { display: block; margin-bottom: 4px; font-weight: 600; }
-.hero-who p { color: #cdbcab; }
+.hero-who p { color: #c3c6d8; }
 .hero-who .hero-status { display: flex; align-items: center; gap: 9px; margin-top: 10px; color: var(--ivory); }
 .has-lens .hero-under { animation: hero-rise 1s 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) backwards; }
 @keyframes hero-rise { from { opacity: 0; transform: translateY(26px); } }
 .status-dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 12px #3ddc84; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.hero-actions .primary { background: linear-gradient(135deg, #ffe9c6 0%, #f2c58a 48%, #e39455 100%); color: #26120a; }
-.hero-actions .secondary, .hero-actions .ghost { border-color: rgba(255, 220, 180, 0.3); }
+.hero-actions .primary { background: linear-gradient(135deg, #f9ebc6 0%, #e6c68c 48%, #c99a52 100%); color: #111a36; }
+.hero-actions .secondary, .hero-actions .ghost { border-color: rgba(230, 198, 140, 0.38); }
 .hero-beat { position: relative; max-width: 700px; padding: 40px var(--edge); }
 .hero-beat h2 { margin-bottom: 14px; font-size: clamp(34px, 5.4vw, 76px); font-weight: 620; line-height: 1.04; letter-spacing: -0.035em; }
-.hero-beat p { max-width: 40ch; color: #cdbcab; font-size: clamp(17px, 1.6vw, 21px); }
-.hero-hint { position: absolute; right: clamp(76px, 6vw, 100px); bottom: 28px; display: none; color: #b9a797; font-size: 14px; }
+.hero-beat p { max-width: 40ch; color: #c3c6d8; font-size: clamp(17px, 1.6vw, 21px); }
+.hero-hint { position: absolute; right: clamp(76px, 6vw, 100px); bottom: 28px; display: none; color: #abb0c4; font-size: 14px; }
 
 .hero.is-live { height: 420svh; }
 .is-live .hero-stage { position: sticky; top: 0; height: 100svh; }

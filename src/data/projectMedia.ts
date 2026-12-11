@@ -29,10 +29,19 @@ const phuongNam: Media = {
   alt: { en: 'Phương Nam Restaurant home page', vi: 'Trang chủ Nhà hàng Phương Nam' },
 };
 
+const banknote: Media = {
+  domain: 'currency-ai-free-dashboard.onrender.com',
+  desktop: { src: '/projects/banknote-ai.webp', width: 1600, height: 1000 },
+  mobile: phone('/projects/banknote-ai-mobile.webp'),
+  alt: { en: 'Banknote AI recognition screen', vi: 'Màn hình nhận diện tiền giấy của Banknote AI' },
+};
+
 export const projectMedia: Record<string, Media> = {
   certchain,
   'nlp-academic-search-rag-engine': nlp,
   'farta-market': farta,
+  'ai-currency-recognition': banknote,
+  'banknote-ai-live': banknote,
   'certchain-live': certchain,
   'nlp-academic-search-live': nlp,
   'farta-market-live': farta,

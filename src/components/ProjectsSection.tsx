@@ -6,7 +6,7 @@ import ProjectCard from './ProjectCard';
 import SectionTitle from './SectionTitle';
 
 /** Full chapters with a real screenshot. CertChain is the flagship and stays first. */
-const CHAPTERS: ProjectId[] = ['certchain', 'nlp-academic-search-rag-engine', 'farta-market'];
+const CHAPTERS: ProjectId[] = ['certchain', 'nlp-academic-search-rag-engine', 'ai-currency-recognition', 'farta-market'];
 
 export default function ProjectsSection({ language, t }: { language: Language; t: TranslationDictionary }) {
   return (

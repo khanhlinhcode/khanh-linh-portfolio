@@ -1,9 +1,9 @@
 /* The only glass on the page besides the hero lens. Dark in both themes. */
-.site-header { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 50%; z-index: 40; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100% - 20px); padding: 6px 8px; border-radius: 99px; color: #f8f0e6; transform: translateX(-50%); background: rgba(38, 23, 14, 0.62); -webkit-backdrop-filter: blur(18px) saturate(190%); backdrop-filter: blur(18px) saturate(190%); box-shadow: inset 0 1px 0 rgba(255, 228, 196, 0.34), inset 0 0 0 1px rgba(255, 214, 170, 0.14), 0 14px 40px rgba(20, 8, 0, 0.35); }
-.site-header.is-scrolled { background: rgba(38, 23, 14, 0.78); }
-.site-header :focus-visible { outline-color: #f2c58a; }
+.site-header { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 50%; z-index: 40; display: flex; align-items: center; gap: 14px; width: max-content; max-width: calc(100% - 20px); padding: 6px 8px; border-radius: 99px; color: #f5f0e6; transform: translateX(-50%); background: rgba(18, 27, 58, 0.64); -webkit-backdrop-filter: blur(18px) saturate(190%); backdrop-filter: blur(18px) saturate(190%); box-shadow: inset 0 1px 0 rgba(244, 222, 174, 0.34), inset 0 0 0 1px rgba(230, 198, 140, 0.18), 0 14px 40px rgba(2, 6, 20, 0.38); }
+.site-header.is-scrolled { background: rgba(18, 27, 58, 0.80); }
+.site-header :focus-visible { outline-color: #e6c68c; }
 .brand { display: flex; align-items: center; gap: 10px; min-height: 40px; padding-left: 2px; text-decoration: none; white-space: nowrap; }
-.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #ffe4bb, #e89a5c); color: #0d0806; font-size: 13px; font-weight: 700; }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #f6e2b6, #c99a52); color: #070c1a; font-size: 13px; font-weight: 700; }
 .brand-copy strong { font-size: 15px; font-weight: 600; }
 .brand-copy small { display: none; }
 .site-nav { display: flex; gap: 2px; }
@@ -16,7 +16,7 @@
 .language-toggle { display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); }
 .language-toggle svg { margin: 0 3px 0 5px; opacity: 0.7; }
 .language-toggle button { min-width: 36px; min-height: 34px; border: 0; border-radius: 99px; background: none; font-size: 13px; font-weight: 600; cursor: pointer; }
-.language-toggle button.is-active { background: #f8f0e6; color: #0d0806; }
+.language-toggle button.is-active { background: #f5f0e6; color: #070c1a; }
 .icon-button { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; cursor: pointer; }
 .icon-button:hover { background: rgba(255, 255, 255, 0.14); }
 .menu-button { display: none; }
@@ -25,7 +25,7 @@
 @media (max-width: 1080px) {
   .site-nav, .header-actions .optional-action, .language-toggle svg { display: none; }
   .menu-button { display: grid; }
-  .mobile-header-menu.is-open { position: absolute; top: calc(100% + 8px); right: 0; display: block; width: min(300px, calc(100vw - 20px)); padding: 10px; border-radius: 24px; background: rgba(30, 18, 11, 0.95); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 60px rgba(0, 0, 0, 0.45); }
+  .mobile-header-menu.is-open { position: absolute; top: calc(100% + 8px); right: 0; display: block; width: min(300px, calc(100vw - 20px)); padding: 10px; border-radius: 24px; background: rgba(12, 19, 42, 0.96); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 60px rgba(0, 0, 0, 0.45); }
   .mobile-header-menu nav { display: grid; }
   .mobile-header-menu nav a { padding: 12px 14px; border-radius: 14px; text-decoration: none; }
   .mobile-header-menu nav a.is-active { background: rgba(255, 255, 255, 0.12); }
