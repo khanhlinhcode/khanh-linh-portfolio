@@ -10,8 +10,6 @@ import Hero from './components/Hero';
 import LiveProjectsSection from './components/LiveProjectsSection';
 import ProjectsSection from './components/ProjectsSection';
 import SkillsSection from './components/SkillsSection';
-import SummaryStrip from './components/SummaryStrip';
-import { projects } from './data/projects';
 import { profile } from './data/profile';
 import { useLanguage } from './hooks/useLanguage';
 import { useGsapMotion } from './hooks/useGsapMotion';
@@ -21,25 +19,22 @@ import './styles/index.css';
 function App() {
   const { language, setLanguage } = useLanguage();
   const t = translations[language];
-  const featuredProject = projects.find((project) => project.featured) ?? projects[0]!;
   const mainRef = useRef<HTMLElement>(null);
   useGsapMotion(mainRef, language);
 
   return (
     <>
-      <div className="scroll-progress" aria-hidden="true" />
       <Header language={language} setLanguage={setLanguage} t={t} />
 
       <main id="top" ref={mainRef}>
-        <Hero featuredProject={featuredProject} t={t} />
-        <SummaryStrip t={t} />
+        <Hero language={language} t={t} />
         <AboutSection t={t} />
         <SkillsSection t={t} />
         <ExperienceSection t={t} />
-        <ProjectsSection t={t} />
+        <ProjectsSection language={language} t={t} />
+        <LiveProjectsSection language={language} t={t} />
         <CredentialsSection t={t} />
         <ContactSection t={t} />
-        <LiveProjectsSection t={t} />
       </main>
 
       <footer className="site-footer">

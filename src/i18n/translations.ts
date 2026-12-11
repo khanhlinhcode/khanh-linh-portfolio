@@ -84,6 +84,9 @@ export type TranslationDictionary = {
   };
   projects: Record<ProjectId, ProjectCopy>;
   projectStatuses: Record<Project['status'], string>;
+  projectDetailsLabel: string;
+  moreWorkTitle: string;
+  scrollHint: string;
   projectGroups: Record<Project['group'], string>;
   liveShowcase: {
     status: string;
@@ -155,7 +158,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       description:
         'AI and Software Engineer connecting retrieval and language models, computer vision on edge devices, and full-stack applications.',
       focusLine: 'NLP/RAG · Computer Vision · Edge AI · Python · Laravel · React · Flutter',
-      status: 'Open to AI & Software Engineering roles',
+      status: 'Onboarding as Full-stack Developer at 9MUA',
       dashboard: 'AI & Software Engineer',
       featuredProject: 'Featured work',
       featuredSummary: 'Hybrid academic search and grounded Q&A with BM25, dense retrieval, RRF, and evidence verification.',
@@ -202,7 +205,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       },
       contact: {
         title: 'Let’s build useful AI.',
-        description: 'Open to Applied AI and Software Engineering opportunities.',
+        description: 'Full-stack Developer at 9MUA, based in Tan Phu, Ho Chi Minh City.',
       },
     },
     aboutHighlights: [
@@ -253,6 +256,9 @@ export const translations: Record<Language, TranslationDictionary> = {
       category: project.category, description: project.description,
       features: project.features, limitation: project.limitation,
     }])) as Record<ProjectId, ProjectCopy>,
+    projectDetailsLabel: 'What it does',
+    moreWorkTitle: 'More work',
+    scrollHint: 'Move the pointer, then scroll',
     projectStatuses: {
       source: 'Implementation reviewed', local: 'Local prototype', staging: 'Public staging / demo',
       competition: 'Competition · Author-provided', academic: 'Academic · Author-provided',
@@ -358,7 +364,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       description:
         'Kỹ sư AI và phần mềm, kết nối tìm kiếm và mô hình ngôn ngữ, thị giác máy tính trên thiết bị biên với ứng dụng full-stack.',
       focusLine: 'NLP/RAG · Computer Vision · Edge AI · Python · Laravel · React · Flutter',
-      status: 'Sẵn sàng cho các vị trí AI & Software Engineering',
+      status: 'Đang onboard Full-stack Developer tại 9MUA',
       dashboard: 'AI & Software Engineer',
       featuredProject: 'Dự án tiêu biểu',
       featuredSummary: 'Tìm kiếm học thuật hybrid và grounded Q&A với BM25, dense retrieval, RRF và kiểm chứng evidence.',
@@ -405,7 +411,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       },
       contact: {
         title: 'Cùng xây dựng AI hữu ích.',
-        description: 'Sẵn sàng cho cơ hội Applied AI và Software Engineering.',
+        description: 'Full-stack Developer tại 9MUA, đang ở Tân Phú, TP. Hồ Chí Minh.',
       },
     },
     aboutHighlights: [
@@ -451,6 +457,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       metadataConnector: ' · ',
       techLabel: 'Công nghệ',
       items: {
+        '9mua-full-stack': { role: 'Full-stack Developer', mode: 'Đang onboard', bullets: [] },
         'onemekong-software-engineer': {
           role: 'Software Engineer (Full-Stack)',
           bullets: [
@@ -543,6 +550,9 @@ export const translations: Record<Language, TranslationDictionary> = {
         limitation: 'Có frontend public; ký ví, API/IPFS và luồng cấp/thu hồi/xác thực on-chain cần kiểm thử end-to-end riêng.',
       },
     },
+    projectDetailsLabel: 'Chức năng chính',
+    moreWorkTitle: 'Dự án khác',
+    scrollHint: 'Rê chuột rồi cuộn xuống',
     projectStatuses: {
       source: 'Đã đối chiếu implementation', local: 'Prototype local', staging: 'Staging / Demo public',
       competition: 'Cuộc thi · Tác giả cung cấp', academic: 'Học thuật · Tác giả cung cấp',

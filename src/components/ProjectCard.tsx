@@ -33,11 +33,14 @@ export default function ProjectCard({ project, t }: { project: Project; t: Trans
           <span data-liquid-hover="chip" key={item}>{item}</span>
         ))}
       </div>
-      <ul>
-        {copy.features.map((feature) => (
-          <li key={feature}>{feature}</li>
-        ))}
-      </ul>
+      <details className="project-details">
+        <summary>{t.projectDetailsLabel}</summary>
+        <ul>
+          {copy.features.map((feature) => (
+            <li key={feature}>{feature}</li>
+          ))}
+        </ul>
+      </details>
       <p className="project-limitation">{copy.limitation}</p>
       {project.links.length > 0 && <div className="project-links" aria-label={project.name}>
         {project.links.map((link) => {

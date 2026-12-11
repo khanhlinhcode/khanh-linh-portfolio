@@ -10,6 +10,14 @@ export type ExperienceItem = {
 
 export const experiences: ExperienceItem[] = [
   {
+    id: '9mua-full-stack',
+    company: '9MUA',
+    role: 'Full-stack Developer',
+    location: '',
+    mode: 'Onboarding',
+    bullets: [],
+  },
+  {
     id: 'onemekong-software-engineer',
     company: 'Phuong Vinh Group — OneMekong Platform',
     role: 'Software Engineer (Full-Stack)',

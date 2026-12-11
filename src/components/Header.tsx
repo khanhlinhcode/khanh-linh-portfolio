@@ -5,13 +5,13 @@ import { useTheme } from '../hooks/useTheme';
 import type { Language, TranslationDictionary } from '../i18n/translations';
 import { AppButton } from './AppButton';
 
-const headerNavOrder = ['about', 'experience', 'projects', 'skills', 'contact'];
+const headerNavOrder = ['about', 'skills', 'experience', 'projects', 'contact'];
 const headerNavItems = headerNavOrder
   .map((key) => navItems.find((item) => item.key === key))
   .filter((item): item is (typeof navItems)[number] => item !== undefined);
 
 function useActiveSection() {
-  const [activeSection, setActiveSection] = useState(navItems[0].href);
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     const sections = navItems
@@ -22,20 +22,21 @@ function useActiveSection() {
       return undefined;
     }
 
+    // A band across the viewport: sections taller than the screen still count as visible.
+    const inBand = new Set<Element>();
     const observer = new IntersectionObserver(
       (entries) => {
-        const visibleEntry = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        entries.forEach((entry) => (entry.isIntersecting ? inBand.add(entry.target) : inBand.delete(entry.target)));
+        const visible = sections.filter((section) => inBand.has(section));
+        const current = visible[visible.length - 1];
 
-        if (visibleEntry?.target.id) {
-          setActiveSection(`#${visibleEntry.target.id}`);
+        if (current) {
+          setActiveSection(`#${current.id}`);
+        } else if (window.scrollY < sections[0]!.offsetTop) {
+          setActiveSection('');
         }
       },
-      {
-        rootMargin: '-24% 0px -58% 0px',
-        threshold: [0.12, 0.32, 0.56],
-      },
+      { rootMargin: '-30% 0px -60% 0px', threshold: 0 },
     );
 
     sections.forEach((section) => observer.observe(section));

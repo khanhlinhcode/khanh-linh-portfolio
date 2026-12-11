@@ -1,0 +1,69 @@
+.projects > .section:first-child { padding-bottom: 0; }
+
+/* Chapters keep their own colour field in both themes. */
+.chapter { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: center; min-height: 100svh; padding: 96px var(--edge); }
+.chapter[data-chapter='certchain'] { --line: rgba(255, 255, 255, 0.18); --accent: #8be4ff; background: #06262e; color: #f2efe8; }
+.chapter[data-chapter='nlp-academic-search-rag-engine'] { --line: rgba(30, 24, 18, 0.2); --accent: #6d2531; background: #ece7da; color: #1d1a17; }
+.chapter[data-chapter='farta-market'] { --line: rgba(255, 255, 255, 0.18); --accent: #a9f0c8; background: #103327; color: #f2efe8; }
+.shot { justify-self: center; width: 100%; }
+.shot img { width: 100%; border-radius: 20px; box-shadow: 0 60px 90px -30px rgba(0, 0, 0, 0.55), 0 20px 40px -20px rgba(0, 0, 0, 0.4); }
+.chapter[data-chapter='certchain'] .shot { max-width: 560px; }
+
+.project-topline { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; opacity: 0.8; }
+.project-label-stack { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.featured-badge { font-weight: 700; }
+.project-card h3 { margin-top: 14px; font-size: clamp(38px, 5.2vw, 76px); font-weight: 650; line-height: 1.02; letter-spacing: -0.04em; overflow-wrap: break-word; }
+.project-status { display: block; margin-top: 14px; font-size: 14px; font-weight: 600; opacity: 0.75; }
+.project-card > p { max-width: 46ch; margin-top: 16px; font-size: clamp(17px, 1.35vw, 20px); }
+.project-card .tags { gap: 4px 14px; margin-top: 18px; }
+.project-card .tags span { padding: 0; border: 0; font-size: 14px; opacity: 0.7; }
+.project-details { margin-top: 18px; max-width: 60ch; border-block: 1px solid var(--line); }
+.project-details summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-weight: 600; cursor: pointer; list-style: none; }
+.project-details summary::-webkit-details-marker { display: none; }
+.project-details summary::after { content: '+'; font-size: 22px; font-weight: 400; }
+.project-details[open] summary::after { content: '−'; }
+.project-details ul { display: grid; gap: 8px; padding-bottom: 16px; font-size: 15px; }
+.project-card > p.project-limitation { margin-top: 14px; font-size: 14px; opacity: 0.72; }
+.project-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 12px; }
+.project-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; }
+
+.more-work-title { margin-bottom: 36px; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.1; letter-spacing: -0.035em; }
+.project-group + .project-group { margin-top: 56px; }
+.project-group-title { margin-bottom: 20px; color: var(--muted); font-size: 18px; font-weight: 600; }
+.projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.projects-grid .project-card { padding: clamp(22px, 3vw, 36px); border-radius: 28px; background: var(--surface); }
+.projects-grid .project-card h3 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; letter-spacing: -0.025em; }
+.projects-grid .project-card > p { font-size: 16px; }
+
+/* Deployed interfaces: stacked deck driven by useStackedProjectDeck. */
+.live-projects-status { margin-bottom: 24px; color: var(--muted); font-size: 15px; }
+.live-projects-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vw, 44px); }
+.live-project-sticky { min-width: 0; }
+.live-project-card { --stack-opacity: 1; --stack-scale: 1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 32px; background: var(--surface); text-decoration: none; }
+.live-project-visual { position: relative; min-height: 240px; overflow: hidden; background: #0b0f1a; }
+.live-project-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.live-project-content { display: flex; flex-direction: column; padding: clamp(22px, 2.6vw, 38px); }
+.live-project-meta { color: var(--muted); font-size: 14px; }
+.live-project-content h3 { margin-top: 6px; font-size: clamp(26px, 2.8vw, 40px); line-height: 1.1; letter-spacing: -0.03em; }
+.live-project-content p { margin-top: 12px; font-size: 16px; }
+.live-project-content p.project-limitation { color: var(--muted); font-size: 14px; }
+.live-project-stack { margin-top: 14px; }
+.live-project-stack-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.live-project-stack ul { display: flex; flex-wrap: wrap; gap: 2px 14px; color: var(--muted); font-size: 14px; }
+.live-project-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 20px; }
+.live-project-domain { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.live-project-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; }
+
+@media (min-width: 1024px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .live-projects-grid { gap: clamp(44px, 7vh, 72px); padding-bottom: clamp(96px, 16vh, 150px); }
+  .live-project-sticky { position: sticky; top: calc(var(--header-height) + 24px); z-index: var(--stack-index); padding-top: calc((var(--stack-index) - 1) * 18px); }
+  .live-project-card { min-height: clamp(400px, 58svh, 520px); opacity: var(--stack-opacity); transform: scale3d(var(--stack-scale), var(--stack-scale), 1) translateZ(0); transform-origin: 50% 0; }
+  [data-project-deck][data-stack-ready='true'] .live-project-card { will-change: transform, opacity; }
+  .live-project-card[data-stack-covered='true'] { pointer-events: none; }
+}
+
+@media (max-width: 860px) {
+  .chapter { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 72px; }
+  .projects-grid, .live-project-card { grid-template-columns: minmax(0, 1fr); }
+  .live-project-visual { min-height: 0; aspect-ratio: 16 / 10; }
+}
