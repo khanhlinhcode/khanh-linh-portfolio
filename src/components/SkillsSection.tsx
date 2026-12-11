@@ -1,21 +1,29 @@
+import { Blocks, Code2, Cpu, Database, Rocket, Search, ShieldCheck, Sparkles, Wrench, type LucideIcon } from 'lucide-react';
 import { skillTiers, type SkillGroup } from '../data/skills';
 import type { TranslationDictionary } from '../i18n/translations';
 import SectionTitle from './SectionTitle';
 
-function SkillRow({ group, t }: { group: SkillGroup; t: TranslationDictionary }) {
+const ICONS: Record<SkillGroup['icon'], LucideIcon> = {
+  blocks: Blocks, code: Code2, cpu: Cpu, database: Database, rocket: Rocket,
+  search: Search, shield: ShieldCheck, sparkles: Sparkles, wrench: Wrench,
+};
+
+function SkillCard({ group, t }: { group: SkillGroup; t: TranslationDictionary }) {
   const title = t.skillTitles[group.title] ?? group.title;
+  const Icon = ICONS[group.icon];
 
   return (
-    <div className="spec-row">
-      <dt>{title}</dt>
-      <dd>
-        <ul className="skill-inline" aria-label={title}>
-          {group.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </dd>
-    </div>
+    <article className="skill-card">
+      <span className="skill-icon" aria-hidden="true">
+        <Icon size={21} />
+      </span>
+      <h4>{title}</h4>
+      <ul className="skill-chips" aria-label={title}>
+        {group.items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </article>
   );
 }
 
@@ -39,11 +47,11 @@ export default function SkillsSection({ t }: { t: TranslationDictionary }) {
                 <h3 id={headingId}>{tierCopy.title}</h3>
                 <p>{tierCopy.description}</p>
               </div>
-              <dl className="spec-list">
+              <div className="skill-grid">
                 {tier.groups.map((group) => (
-                  <SkillRow group={group} key={group.title} t={t} />
+                  <SkillCard group={group} key={group.title} t={t} />
                 ))}
-              </dl>
+              </div>
             </section>
           );
         })}

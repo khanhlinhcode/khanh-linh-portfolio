@@ -11,7 +11,7 @@ export type ExperienceItem = {
 export const experiences: ExperienceItem[] = [
   {
     id: '9mua-full-stack',
-    company: '9MUA',
+    company: '9MUA Technology Trading Company Limited',
     role: 'Full-stack Developer',
     location: '',
     mode: 'Onboarding',

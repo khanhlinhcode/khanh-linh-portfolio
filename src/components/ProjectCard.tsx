@@ -9,6 +9,7 @@ function getProjectCopy(project: Project, t: TranslationDictionary) {
 export default function ProjectCard({ project, t }: { project: Project; t: TranslationDictionary }) {
   const copy = getProjectCopy(project, t);
   const hasGithubLink = project.links.some((link) => link.kind === 'github');
+  const highlight = t.projectHighlights[project.id];
 
   return (
     <article className={`project-card ${project.featured ? 'featured' : ''}`} data-liquid-hover="card" data-project-id={project.id}>
@@ -27,6 +28,16 @@ export default function ProjectCard({ project, t }: { project: Project; t: Trans
       </div>
       <h3>{project.name}</h3>
       <span className="project-status">{t.projectStatuses[project.status]}</span>
+      {highlight && (
+        <div className="project-highlights">
+          {highlight.label && <span className="highlight-label">{highlight.label}</span>}
+          <ul>
+            {highlight.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      )}
       <p>{copy.description}</p>
       <div className="tags compact" aria-label={`${project.name} technology stack`}>
         {project.stack.map((item) => (

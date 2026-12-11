@@ -85,6 +85,7 @@ export type TranslationDictionary = {
   projects: Record<ProjectId, ProjectCopy>;
   projectStatuses: Record<Project['status'], string>;
   projectDetailsLabel: string;
+  projectHighlights: Partial<Record<ProjectId, { label?: string; items: string[] }>>;
   moreWorkTitle: string;
   scrollHint: string;
   projectGroups: Record<Project['group'], string>;
@@ -148,6 +149,8 @@ export const translations: Record<Language, TranslationDictionary> = {
       backend: 'Backend',
       frontend: 'Frontend',
       docs: 'API Docs',
+      chatDocs: 'AI chat docs',
+      architecture: 'Architecture',
       admin: 'Admin source',
     },
     brandSubtitle: 'AI & Software Engineer',
@@ -158,7 +161,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       description:
         'AI and Software Engineer connecting retrieval and language models, computer vision on edge devices, and full-stack applications.',
       focusLine: 'NLP/RAG · Computer Vision · Edge AI · Python · Laravel · React · Flutter',
-      status: 'Onboarding as Full-stack Developer at 9MUA',
+      status: 'Onboarding as Full-stack Developer at 9MUA Technology Trading Company Limited',
       dashboard: 'AI & Software Engineer',
       featuredProject: 'Featured work',
       featuredSummary: 'Hybrid academic search and grounded Q&A with BM25, dense retrieval, RRF, and evidence verification.',
@@ -205,7 +208,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       },
       contact: {
         title: 'Let’s build useful AI.',
-        description: 'Full-stack Developer at 9MUA, based in Tan Phu, Ho Chi Minh City.',
+        description: 'Full-stack Developer at 9MUA Technology Trading Company Limited, based in Tan Phu, Ho Chi Minh City.',
       },
     },
     aboutHighlights: [
@@ -257,6 +260,12 @@ export const translations: Record<Language, TranslationDictionary> = {
       features: project.features, limitation: project.limitation,
     }])) as Record<ProjectId, ProjectCopy>,
     projectDetailsLabel: 'What it does',
+    projectHighlights: {
+      'certchain': { items: ['Verify by ID, QR or PDF', 'Smart contract and IPFS', 'Issue and revoke'] },
+      'nlp-academic-search-rag-engine': { label: 'Recently added', items: ['Separate verifier model', 'Evidence per sentence', 'Queued Ask requests'] },
+      'ai-currency-recognition': { items: ['25 classes, 3 countries', 'ONNX inference', 'Gated model release'] },
+      'farta-market': { label: 'Recently added', items: ['AI chat on approved FAQ', 'Off-topic scope gate', 'SePay reconciliation'] },
+    },
     moreWorkTitle: 'More work',
     scrollHint: 'Move the pointer, then scroll',
     projectStatuses: {
@@ -361,6 +370,8 @@ export const translations: Record<Language, TranslationDictionary> = {
       backend: 'Backend',
       frontend: 'Frontend',
       docs: 'Tài liệu API',
+      chatDocs: 'Tài liệu AI chat',
+      architecture: 'Kiến trúc',
       admin: 'Source Admin',
     },
     brandSubtitle: 'AI & Software Engineer',
@@ -371,7 +382,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       description:
         'Kỹ sư AI và phần mềm, kết nối tìm kiếm và mô hình ngôn ngữ, thị giác máy tính trên thiết bị biên với ứng dụng full-stack.',
       focusLine: 'NLP/RAG · Computer Vision · Edge AI · Python · Laravel · React · Flutter',
-      status: 'Đang onboard Full-stack Developer tại 9MUA',
+      status: 'Đang onboard Full-stack Developer tại 9MUA Technology Trading Company Limited',
       dashboard: 'AI & Software Engineer',
       featuredProject: 'Dự án tiêu biểu',
       featuredSummary: 'Tìm kiếm học thuật hybrid và grounded Q&A với BM25, dense retrieval, RRF và kiểm chứng evidence.',
@@ -418,7 +429,7 @@ export const translations: Record<Language, TranslationDictionary> = {
       },
       contact: {
         title: 'Cùng xây dựng AI hữu ích.',
-        description: 'Full-stack Developer tại 9MUA, đang ở Tân Phú, TP. Hồ Chí Minh.',
+        description: 'Full-stack Developer tại 9MUA Technology Trading Company Limited, đang ở Tân Phú, TP. Hồ Chí Minh.',
       },
     },
     aboutHighlights: [
@@ -572,6 +583,12 @@ export const translations: Record<Language, TranslationDictionary> = {
       },
     },
     projectDetailsLabel: 'Chức năng chính',
+    projectHighlights: {
+      'certchain': { items: ['Xác thực bằng ID, QR, PDF', 'Smart contract và IPFS', 'Cấp và thu hồi'] },
+      'nlp-academic-search-rag-engine': { label: 'Mới cập nhật', items: ['Verifier model tách riêng', 'Bằng chứng theo từng câu', 'Xếp hàng yêu cầu Ask'] },
+      'ai-currency-recognition': { items: ['25 lớp, 3 quốc gia', 'Suy luận ONNX', 'Phát hành model có cổng duyệt'] },
+      'farta-market': { label: 'Mới cập nhật', items: ['AI chat theo FAQ đã duyệt', 'Chặn câu hỏi ngoài phạm vi', 'Đối soát SePay'] },
+    },
     moreWorkTitle: 'Dự án khác',
     scrollHint: 'Rê chuột rồi cuộn xuống',
     projectStatuses: {

@@ -26,7 +26,7 @@ float orbit(vec2 p){
   float ang = atan(p.y / radii.y, p.x / radii.x + .0001);
   float glint = pow(.5 + .5 * cos(ang - t * .55), 6.);
   float w = max(res.x, res.y) / 1400.;
-  return exp(-pow(d / (w * .9), 2.)) * (.34 + .9 * glint) + exp(-pow(d / (w * 7.), 2.)) * glint * .22;
+  return exp(-pow(d / (w * 1.6), 2.)) * (.20 + .66 * glint) + exp(-pow(d / (w * 7.), 2.)) * glint * .22;
 }
 
 vec3 scene(vec2 px, float focus){
@@ -65,16 +65,18 @@ vec3 scene(vec2 px, float focus){
 void main(){
   vec2 px = vec2(gl_FragCoord.x, res.y * quality - gl_FragCoord.y) / quality;
   vec2 v = px - lens;
-  float len = length(v);
-  vec2 dir = v / max(len, .001);
-  float inside = 1. - smoothstep(R - 1.4, R + .6, len);
+  vec2 dir = v / max(length(v), .001);
+  /* The outline breathes a little, like a drop of liquid, and its edge is feathered. */
+  float ang = atan(v.y, v.x + .0001);
+  float len = length(v) / (1. + .017 * sin(3. * ang + t * .85) + .010 * sin(5. * ang - t * 1.20));
+  float inside = 1. - smoothstep(R * .968, R * 1.014, len);
   vec3 col = vec3(0.);
   if (inside < 1.) {
     col = scene(px, 0.);
     /* Soft shadow, a warm halo and the light the glass focuses underneath. */
     float shade = exp(-pow(max(length(v - vec2(R * .08, R * .18)) - R * .88, 0.) / (R * .24), 2.));
     col *= 1. - .30 * shade;
-    col += vec3(.82, .58, .30) * exp(-pow((len - R) / (R * .24), 2.)) * .085;
+    col += vec3(.82, .58, .30) * exp(-pow((len - R) / (R * .44), 2.)) * .12;
     vec2 pool = (v - vec2(R * .46, R * 1.24)) / vec2(R * .50, R * .13);
     col += vec3(1., .74, .40) * exp(-dot(pool, pool)) * .20;
   }
@@ -82,23 +84,21 @@ void main(){
     float c = clamp(len / R, 0., 1.), edge = pow(c, 6.);
     vec2 base = lens + v * .72;
     vec3 g;
-    g.r = scene(base + dir * R * .50 * edge, 1.).r;
-    g.g = scene(base + dir * R * .565 * edge, 1.).g;
-    g.b = scene(base + dir * R * .64 * edge, 1.).b;
-    g *= mix(1.04, .58, pow(c, 4.)) * vec3(.96, .99, 1.10) * mix(.74, 1.14, smoothstep(-R, R, v.y));
+    g.r = scene(base + dir * R * .44 * edge, 1.).r;
+    g.g = scene(base + dir * R * .465 * edge, 1.).g;
+    g.b = scene(base + dir * R * .49 * edge, 1.).b;
+    g *= mix(1.06, .82, pow(c, 3.)) * vec3(.96, .99, 1.10) * mix(.74, 1.14, smoothstep(-R, R, v.y));
     float L = dot(dir, normalize(vec2(-.60, -.80)));
     /* Light pooling opposite the key, the way a solid glass ball focuses it. */
     vec2 ca = mat2(.80, .60, -.60, .80) * (v - vec2(.30, .42) * R);
     ca /= vec2(R * .44, R * .23);
     g += vec3(.95, .62, .30) * exp(-dot(ca, ca)) * .44;
-    g += pow(c, 15.) * (vec3(1., .80, .52) * (.20 + .72 * pow(max(L, 0.), 2.)) + vec3(.44, .62, 1.) * (1.05 * pow(max(-L, 0.), 2.)));
-    g += vec3(1., .93, .82) * exp(-pow((len - R + 1.8) / 1.3, 2.)) * (.22 + .55 * abs(L));
-    float soft1 = smoothstep(.66, .82, c) * (1. - smoothstep(.84, .95, c));
-    g += vec3(1., .95, .88) * soft1 * pow(max(L, 0.), 7.) * .74;
-    vec2 h1 = (v - vec2(-.40, -.47) * R) / (R * .060);
-    g += vec3(1., .98, .94) * exp(-dot(h1, h1)) * .66;
-    vec2 h2 = (v - vec2(-.24, -.60) * R) / (R * .034);
-    g += vec3(1., .96, .90) * exp(-dot(h2, h2)) * .26;
+    g += pow(c, 6.) * .58 * (vec3(1., .80, .52) * (.20 + .72 * pow(max(L, 0.), 2.)) + vec3(.44, .62, 1.) * (1.05 * pow(max(-L, 0.), 2.)));
+    g += vec3(1., .93, .82) * exp(-pow((len - R * .95) / (R * .055), 2.)) * (.04 + .13 * abs(L));
+    float soft1 = smoothstep(.50, .80, c) * (1. - smoothstep(.80, 1.0, c));
+    g += vec3(1., .95, .88) * soft1 * pow(max(L, 0.), 4.) * .40;
+    vec2 h1 = (v - vec2(-.40, -.47) * R) / (R * .15);
+    g += vec3(1., .98, .94) * exp(-dot(h1, h1)) * .22;
     col = mix(col, g, inside);
   }
   vec2 o = orbitSpace(px);

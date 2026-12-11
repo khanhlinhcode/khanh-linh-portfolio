@@ -1,4 +1,4 @@
-export type ProjectLinkKind = 'github' | 'demo' | 'backend' | 'frontend' | 'docs' | 'admin';
+export type ProjectLinkKind = 'github' | 'demo' | 'backend' | 'frontend' | 'docs' | 'admin' | 'chatDocs' | 'architecture';
 
 export type ProjectLink = {
   label: string;
@@ -95,6 +95,7 @@ export const projects: Project[] = [
       { label: 'GitHub', url: 'https://github.com/khanhlinhcode/NLP-Academic-Search-RAG-Engine', kind: 'github' },
       { label: 'Live Demo', url: 'https://nlp-academic-search.streamlit.app/', kind: 'demo' },
       { label: 'API Docs', url: 'https://nlp-academic-search-api.onrender.com/docs', kind: 'docs' },
+      { label: 'Architecture', url: 'https://github.com/khanhlinhcode/NLP-Academic-Search-RAG-Engine/blob/main/docs/architecture.md', kind: 'architecture' },
     ],
     featured: true,
   },
@@ -187,6 +188,7 @@ export const projects: Project[] = [
       { label: 'Frontend', url: 'https://github.com/khanhlinhcode/Farta_Market', kind: 'frontend' },
       { label: 'Admin source', url: 'https://github.com/khanhlinhcode/websivi-admin', kind: 'admin' },
       { label: 'Public demo', url: 'https://fartamarket.company/', kind: 'demo' },
+      { label: 'AI chat docs', url: 'https://github.com/khanhlinhcode/BE_Farta-Market-/blob/main/docs/chat-architecture.md', kind: 'chatDocs' },
     ],
   },
   {

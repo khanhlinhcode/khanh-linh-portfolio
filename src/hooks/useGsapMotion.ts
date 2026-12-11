@@ -5,7 +5,7 @@ const CLEAR = 'transform,opacity';
 const EASE_OUT = 'power3.out';
 
 /** Elements that fade and rise as a staggered group when they enter the viewport. */
-const BATCH_SELECTORS = ['.spec-row', '.timeline-block', '.projects-grid .project-card', '.info-block', '.cert-list > div'];
+const BATCH_SELECTORS = ['.spec-row', '.skill-card', '.timeline-block', '.projects-grid .project-card', '.info-block', '.cert-list > div'];
 
 export function useGsapMotion(scope: RefObject<HTMLElement | null>, language: string) {
   useGSAP(
@@ -97,7 +97,7 @@ export function useGsapMotion(scope: RefObject<HTMLElement | null>, language: st
             });
           });
 
-          gsap.utils.toArray<HTMLElement>('.info-block, .projects-grid .project-card').forEach((card) => {
+          gsap.utils.toArray<HTMLElement>('.info-block, .projects-grid .project-card, .skill-card, .about-layout .spec-row, .timeline-content').forEach((card) => {
             const move = (event: PointerEvent) => {
               const box = card.getBoundingClientRect();
               card.style.setProperty('--mx', `${event.clientX - box.left}px`);
