@@ -78,7 +78,7 @@ try {
         assert.equal(row.drowsyActions, 0);
         assert.equal(row.employmentDates, false);
         assert.equal(row.projectCount, 8);
-        assert.equal(row.liveCount, 4);
+        assert.equal(row.liveCount, 5);
         assert.deepEqual(row.brokenAnchors, []);
         results.push(row);
         if (width === 1440 || width === 375) {
@@ -108,8 +108,8 @@ try {
   const deck = await evaluate(`({ready: document.querySelector('[data-project-deck]').dataset.stackReady,
     padding: [...document.querySelectorAll('[data-project-sticky]')].map(el=>getComputedStyle(el).paddingTop)})`);
   assert.equal(deck.ready, 'true');
-  assert.deepEqual(deck.padding, ['0px', '18px', '36px', '54px']);
-  for (const index of [0, 1, 2, 3]) {
+  assert.deepEqual(deck.padding, ['0px', '18px', '36px', '54px', '72px']);
+  for (const index of [0, 1, 2, 3, 4]) {
     await evaluate(`document.querySelectorAll('[data-project-sticky]')[${index}].scrollIntoView({block:'start',behavior:'instant'})`);
     await settle();
   }
@@ -134,7 +134,7 @@ try {
   assert.notEqual(keyboard.outline, 'none');
   assert.deepEqual(exceptions, []);
   await writeFile(path.join(outputDirectory, 'results.json'), JSON.stringify({ results, reduced, deck, keyboard, exceptions }, null, 2));
-  console.log(`PASS: ${results.length} viewport/language/theme combinations, reduced motion, 4-card deck, no runtime exceptions. Artifacts: ${outputDirectory}`);
+  console.log(`PASS: ${results.length} viewport/language/theme combinations, reduced motion, 5-card deck, no runtime exceptions. Artifacts: ${outputDirectory}`);
 } finally {
   if (sessionId) {
     await command('Emulation.setEmulatedMedia', { features: [] }).catch(() => {});
