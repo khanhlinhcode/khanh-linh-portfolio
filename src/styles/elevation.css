@@ -17,7 +17,7 @@
   --title-fill: linear-gradient(176deg, #121a36 44%, #7d1f3a 106%);
 }
 .chapter { --title-fill: linear-gradient(176deg, #fffdf6 38%, #efd199 104%); --chip-fill: rgba(255, 255, 255, 0.09); }
-.chapter[data-chapter='nlp-academic-search-rag-engine'] { --title-fill: linear-gradient(176deg, #121a36 44%, #7d1f3a 106%); --chip-fill: #fffdf8; }
+.chapter[data-chapter='nlp-academic-search-rag-engine'], .chapter[data-chapter='farta-market'] { --title-fill: linear-gradient(176deg, #121a36 44%, #7d1f3a 106%); --chip-fill: #fffdf8; }
 
 /* ---------- titles and prose ---------- */
 .section:not(.contact-section) .section-copy h2:not(:has(.split-line)),
@@ -110,4 +110,38 @@
   .chapter .project-card > p.project-limitation { margin-top: 10px; font-size: 13px; line-height: 1.5; }
   .chapter .project-links { gap: 8px; margin-top: 10px; }
   .chapter .project-links a { min-height: 38px; padding: 0 14px; font-size: 13px; }
+}
+
+/* ---------- harmony pass ---------- */
+/* The body is no longer one flat navy: sapphire and burgundy light drift in from alternate edges, with a trace of gold between. */
+body {
+  background-image:
+    radial-gradient(62vw 620px at 104% 300px, rgba(150, 38, 74, 0.34), transparent 72%),
+    radial-gradient(60vw 560px at -6% 1130px, rgba(48, 84, 190, 0.32), transparent 72%),
+    radial-gradient(34vw 300px at 52% 1780px, rgba(230, 198, 140, 0.10), transparent 74%);
+  background-size: 100% 1900px;
+  background-repeat: repeat-y;
+}
+:root[data-theme='light'] body {
+  background-image:
+    radial-gradient(62vw 620px at 104% 300px, rgba(150, 38, 74, 0.10), transparent 72%),
+    radial-gradient(60vw 560px at -6% 1130px, rgba(60, 96, 204, 0.11), transparent 72%),
+    radial-gradient(34vw 300px at 52% 1780px, rgba(214, 170, 90, 0.20), transparent 74%);
+}
+
+/* Lead paragraphs: readable at rest, still revealed by scroll. */
+.section:not(.contact-section) .section-copy p { color: color-mix(in srgb, var(--fg) 82%, var(--bg)); font-weight: 380; }
+.skill-tier-heading p { color: color-mix(in srgb, var(--fg) 74%, var(--bg)); }
+
+/* Experience: each role is one wide card; place and mode sit above it, the role on the left and its work on the right. */
+.timeline-block { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.timeline-meta { order: -1; align-items: center; font-size: 14px; }
+.timeline-meta small { padding: 3px 12px; border-radius: 99px; background: var(--chip-fill); box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; }
+.timeline-content:has(ul) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(28px, 4vw, 64px); align-items: start; }
+.timeline-content:has(ul) > :not(ul) { grid-column: 1; }
+.timeline-content:has(ul) ul { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; max-width: none; }
+.timeline-content .timeline-tech { margin-top: 14px; }
+@media (max-width: 900px) {
+  .timeline-content:has(ul) { display: block; }
+  .timeline-content:has(ul) ul { margin-top: 18px; }
 }

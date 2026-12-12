@@ -7,7 +7,7 @@
 .chapter[data-chapter='certchain'] { --line: rgba(190, 205, 255, 0.2); --accent: #e6c68c; background: radial-gradient(70% 80% at 76% 42%, #2c4a99 0%, #172559 46%, #0a1030 100%); color: #f5f0e6; }
 .chapter[data-chapter='nlp-academic-search-rag-engine'] { --line: rgba(18, 26, 54, 0.18); --accent: #7d1f3a; background: radial-gradient(70% 80% at 76% 42%, #fffbf1 0%, #f2e7cf 50%, #dfc998 100%); color: #121a36; }
 .chapter[data-chapter='ai-currency-recognition'] { --line: rgba(255, 214, 220, 0.22); --accent: #f1d29a; background: radial-gradient(70% 80% at 76% 42%, #8d2848 0%, #571331 46%, #27081a 100%); color: #f9efec; }
-.chapter[data-chapter='farta-market'] { --line: rgba(255, 232, 190, 0.22); --accent: #f6dca4; background: radial-gradient(70% 80% at 76% 42%, #8e6f38 0%, #4c391a 46%, #1f180c 100%); color: #fbf5e8; }
+.chapter[data-chapter='farta-market'] { --line: rgba(18, 26, 54, 0.2); --accent: #66142d; background: radial-gradient(70% 90% at 76% 42%, #fdf0c8 0%, #ecc978 50%, #d2a64c 100%); color: #121a36; }
 
 /* Browser window plus phone, layered in depth. */
 .showcase { position: relative; width: 100%; padding: 0 0 7% 0; }

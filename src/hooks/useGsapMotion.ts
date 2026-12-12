@@ -50,7 +50,7 @@ export function useGsapMotion(scope: RefObject<HTMLElement | null>, language: st
               gsap.fromTo(
                 self.words,
                 { opacity: 0.16 },
-                { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: lead, start: 'top 88%', end: 'top 55%', scrub: true } },
+                { opacity: 1, ease: 'none', stagger: 0.1, scrollTrigger: { trigger: lead, start: 'top 92%', end: 'top 62%', scrub: true } },
               ),
           });
         });
