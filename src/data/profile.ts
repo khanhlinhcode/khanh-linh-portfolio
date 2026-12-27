@@ -3,7 +3,7 @@ export const profile = {
   vietnameseName: 'To Khanh Linh',
   title: 'AI Engineer | Software Engineer',
   roleFocus: 'NLP/RAG | Computer Vision & Edge AI | Full-Stack Systems',
-  location: 'Can Tho, Vietnam',
+  location: 'Tan Phu, Ho Chi Minh City',
   phone: '0848994188',
   email: 'linhto01012000cm@gmail.com',
   github: 'https://github.com/khanhlinhcode',

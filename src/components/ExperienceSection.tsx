@@ -30,11 +30,13 @@ export default function ExperienceSection({ t }: { t: TranslationDictionary }) {
                     ))}
                   </div>
                 ) : null}
-                <ul>
-                  {(copy?.bullets ?? experience.bullets).map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
+                {(copy?.bullets ?? experience.bullets).length ? (
+                  <ul>
+                    {(copy?.bullets ?? experience.bullets).map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
             </article>
           );

@@ -1,4 +1,4 @@
-export type ProjectLinkKind = 'github' | 'demo' | 'backend' | 'frontend' | 'docs' | 'admin';
+export type ProjectLinkKind = 'github' | 'demo' | 'backend' | 'frontend' | 'docs' | 'admin' | 'chatDocs' | 'architecture';
 
 export type ProjectLink = {
   label: string;
@@ -24,7 +24,7 @@ export type ProjectId = 'nlp-academic-search-rag-engine' | 'drowsiness-edge-iot'
   | 'auto-race-2024' | 'yolov8-face-mask' | 'ai-currency-recognition'
   | 'farta-market' | 'auto-video-pipeline' | 'certchain';
 
-export type LiveProjectKind = 'blockchain' | 'product' | 'nlp' | 'commerce';
+export type LiveProjectKind = 'blockchain' | 'vision' | 'product' | 'nlp' | 'commerce';
 
 export type LiveProject = {
   id: string;
@@ -42,6 +42,13 @@ export const liveProjects: LiveProject[] = [
     url: 'https://n-xi-pink.vercel.app/',
     kind: 'blockchain',
     stack: ['Solidity', 'Hardhat', 'IPFS', 'Next.js', 'MongoDB'],
+  },
+  {
+    id: 'banknote-ai-live',
+    name: 'Banknote AI',
+    url: 'https://currency-ai-free-dashboard.onrender.com/',
+    kind: 'vision',
+    stack: ['EfficientNetB0', 'ONNX Runtime', 'FastAPI', 'React', 'Render'],
   },
   {
     id: 'phuong-nam-restaurant-live',
@@ -73,21 +80,22 @@ export const projects: Project[] = [
     id: 'nlp-academic-search-rag-engine',
     group: 'ai',
     status: 'source',
-    limitation: 'Retrieval, generation, and verification are separate capabilities; public deployment availability does not establish answer quality.',
+    limitation: 'Covers indexed titles and abstracts only, with no full text or web search. A research demo: verification lowers the risk of a wrong answer but does not remove it.',
     name: 'NLP Academic Search & RAG Engine',
     category: 'NLP / Information Retrieval / RAG',
-    description:
-      'Built a local-first academic search and grounded-Q&A system combining BM25 and dense retrieval with Reciprocal Rank Fusion and optional cross-encoder reranking.',
-    stack: ['Python', 'FastAPI', 'Streamlit', 'Sentence-Transformers', 'FAISS', 'BM25', 'RRF', 'Ollama', 'Groq', 'Docker', 'GitHub Actions'],
+    description: 'Academic search and verified question answering over indexed paper titles and abstracts: BM25 and dense retrieval fused with RRF, with answers released only after their claims are checked against retrieved sentences.',
+    stack: ['Python', 'FastAPI', 'Streamlit', 'Sentence-Transformers', 'FAISS', 'BM25', 'RRF', 'Qdrant', 'Ollama', 'Groq', 'Docker', 'GitHub Actions'],
     features: [
-      'Retrieval: BM25 + dense embeddings, RRF fusion, and optional cross-encoder reranking.',
-      'Generation: provider-based answers with citations; verification checks claims and quoted evidence against retrieved sources.',
-      'Engineering: corpus/index consistency checks, FastAPI SSE, Streamlit, and separate retrieval/RAG evaluation scripts.',
+      'Retrieval: BM25 and dense embeddings, Reciprocal Rank Fusion, and optional cross-encoder reranking.',
+      'Verification: a verifier model separate from the generator ties each claim to a source sentence by ID, and the server copies the quote word for word.',
+      'Fail-closed answers: drafts stay hidden until validation ends, unsupported answers are refused, and the interface shows verification counts.',
+      'Serving: FastAPI with SSE and queued Ask requests; the cloud demo runs on Streamlit, Render, Qdrant Cloud, and Groq, with a separate local profile.',
     ],
     links: [
       { label: 'GitHub', url: 'https://github.com/khanhlinhcode/NLP-Academic-Search-RAG-Engine', kind: 'github' },
       { label: 'Live Demo', url: 'https://nlp-academic-search.streamlit.app/', kind: 'demo' },
       { label: 'API Docs', url: 'https://nlp-academic-search-api.onrender.com/docs', kind: 'docs' },
+      { label: 'Architecture', url: 'https://github.com/khanhlinhcode/NLP-Academic-Search-RAG-Engine/blob/main/docs/architecture.md', kind: 'architecture' },
     ],
     featured: true,
   },
@@ -140,19 +148,20 @@ export const projects: Project[] = [
   {
     id: 'ai-currency-recognition',
     group: 'ai',
-    status: 'local',
-    limitation: 'API labels identify INR, USD, and VND—not EUR. Model/label compatibility and inference quality still require runtime validation.',
-    name: 'AI Currency Recognition System',
-    category: 'Computer Vision / Deep Learning',
-    description:
-      'A local banknote-recognition prototype connecting model-training experiments to a FastAPI inference service and a React image-upload interface.',
-    stack: ['Python', 'TensorFlow/Keras', 'CNN', 'MobileNetV2', 'EfficientNetB0', 'EfficientNetV2B0', 'FastAPI', 'React', 'SQLite'],
+    status: 'staging',
+    limitation: 'The model is a candidate, not approved for production, and no accuracy is claimed until a clean dataset is reviewed. It does not detect counterfeit notes.',
+    name: 'Banknote AI — Currency Recognition',
+    category: 'Computer Vision / Deep Learning / MLOps',
+    description: 'Reads the denomination of Vietnamese, US, and Indian banknotes from a photo or camera frame, with a public demo and an MLOps dashboard that controls which model may be released.',
+    stack: ['Python', 'TensorFlow/Keras', 'EfficientNetB0', 'ONNX Runtime', 'FastAPI', 'React', 'PostgreSQL', 'Supabase Storage', 'Render', 'GitHub Actions'],
     features: [
-      'Training scripts cover a CNN baseline, MobileNetV2, EfficientNetB0, and EfficientNetV2B0 experiments.',
-      'API class mapping covers Indian, US, and Vietnamese currency, including background labels.',
-      'Evaluation scripts produce confusion matrices and classification reports; no unvalidated model ranking or accuracy is claimed.',
+      'Inference: an EfficientNetB0 model exported to ONNX with 25 classes returns the top three results and asks for human review when confidence is low.',
+      'MLOps: each run records code, dataset and model versions, per-class metrics, confusion matrix, calibration, and benchmark; release and rollback accept approved runs only.',
+      'Data discipline: an audit found duplicate images across the old training and test splits, so the release gate blocks the current model.',
+      'Operations: guest requests are rate limited and their images are not stored; errors, latency, and low-confidence results are monitored.',
     ],
     links: [
+      { label: 'Live Demo', url: 'https://currency-ai-free-dashboard.onrender.com/', kind: 'demo' },
       { label: 'Backend', url: 'https://github.com/khanhlinhcode/Currency_Backend', kind: 'backend' },
       { label: 'Frontend', url: 'https://github.com/khanhlinhcode/Currency_Frontend', kind: 'frontend' },
     ],
@@ -162,22 +171,24 @@ export const projects: Project[] = [
     name: 'Farta Market — E-commerce & Grounded AI',
     group: 'engineering',
     status: 'staging',
-    limitation: 'Public staging/demo, not a completed production release. COD/SePay code is implemented; payment configuration and end-to-end readiness are not verified here.',
+    limitation: 'Public staging/demo, not a completed production release. COD and SePay code is implemented; payment configuration and end-to-end payment are not verified here.',
     category: 'Full-Stack Engineering / Grounded AI',
-    description:
-      'A multi-application commerce system: React storefront, separate React administration portal, and Laravel API, with a grounded assistant connected to product and shopping context.',
-    stack: ['React 19', 'Vite', 'Redux Toolkit', 'Laravel 12', 'Sanctum', 'MySQL', 'Cloudinary', 'Cloudflare Pages', 'Northflank'],
+    description: 'A multi-application commerce system: React storefront, separate React administration portal, and Laravel API, with a shopping assistant that answers from the database and an approved knowledge base.',
+    stack: ['React 19', 'Vite', 'Redux Toolkit', 'Laravel 12', 'Sanctum', 'MySQL', 'Groq', 'Qdrant', 'Cloudinary', 'Cloudflare Pages', 'Northflank'],
     features: [
       'Storefront: catalog, cart, checkout, profiles, reviews, and order history; a separate Admin manages products, orders, content, and analytics.',
-      'Laravel owns Sanctum sessions, authorization, inventory, order state, and payment handling; checkout code includes idempotency and inventory locking.',
-      'AI tools reload product prices and stock from the database, enforce order ownership, and propose cart changes for explicit user confirmation.',
-      'Documented deployment: Storefront/Admin on Cloudflare Pages and API on Northflank; this is distinct from the separate farta-commerce architecture.',
+      'Laravel owns sessions, authorization, inventory, and payments: idempotent checkout, SePay transfer reconciliation, and an admin review queue with manual refund records.',
+      'AI chat: rules route each request first; prices, stock, and orders are read from the database, and cart changes need the customer to click.',
+      'Knowledge answers: approved FAQ documents, keyword retrieval with optional Qdrant vectors fused by RRF, citations, and a scope gate that declines off-topic questions.',
+      'Fallback: when the model provider is rate limited or down, the assistant returns the approved source text instead of inventing an answer.',
+      'Documented deployment: Storefront and Admin on Cloudflare Pages, API on Northflank; separate from the farta-commerce architecture.',
     ],
     links: [
       { label: 'Backend', url: 'https://github.com/khanhlinhcode/BE_Farta-Market-', kind: 'backend' },
       { label: 'Frontend', url: 'https://github.com/khanhlinhcode/Farta_Market', kind: 'frontend' },
       { label: 'Admin source', url: 'https://github.com/khanhlinhcode/websivi-admin', kind: 'admin' },
       { label: 'Public demo', url: 'https://fartamarket.company/', kind: 'demo' },
+      { label: 'AI chat docs', url: 'https://github.com/khanhlinhcode/BE_Farta-Market-/blob/main/docs/chat-architecture.md', kind: 'chatDocs' },
     ],
   },
   {

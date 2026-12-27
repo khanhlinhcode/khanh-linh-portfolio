@@ -1,128 +1,63 @@
-import { Blocks, Code2, ExternalLink, FileDown, Mail, Rocket, ShieldCheck, Sparkles } from 'lucide-react';
-import type { Project } from '../data/projects';
+import { FileDown, Mail, Rocket } from 'lucide-react';
+import { Fragment, useLayoutEffect, useRef } from 'react';
 import { profile } from '../data/profile';
-import type { TranslationDictionary } from '../i18n/translations';
+import type { Language, TranslationDictionary } from '../i18n/translations';
+import { startLens } from '../lib/lens';
 import { AppButton } from './AppButton';
 
-function HeroCvButton({ label, comingSoonLabel }: { label: string; comingSoonLabel: string }) {
-  if (profile.cvUrl) {
-    return (
-      <AppButton href={profile.cvUrl} variant="ghost" download>
-        <FileDown size={18} aria-hidden="true" /> {label}
-      </AppButton>
-    );
-  }
+export default function Hero({ language, t }: { language: Language; t: TranslationDictionary }) {
+  const heroRef = useRef<HTMLElement>(null);
+
+  // Layout effect: the hero reaches its final height before ScrollTrigger measures the page.
+  useLayoutEffect(() => startLens(heroRef.current!), [language]);
 
   return (
-    <AppButton disabled title={comingSoonLabel} variant="ghost">
-      <FileDown size={18} aria-hidden="true" /> {comingSoonLabel}
-    </AppButton>
-  );
-}
-
-function HeroShowcase({ featuredProject, t }: { featuredProject: Project; t: TranslationDictionary }) {
-  const focusIcons = [Code2, ShieldCheck, Sparkles, Blocks];
-  const showcaseLinks = featuredProject.links.filter((link) => link.kind === 'github' || link.kind === 'demo');
-
-  return (
-    <aside className="hero-showcase" aria-label="Portfolio snapshot" data-liquid-hover="card">
-      <div className="status-band">
-        <span className="status-dot" aria-hidden="true" />
-        <span>{t.hero.status}</span>
-      </div>
-
-      <div className="showcase-profile">
-        <img
-          src={profile.avatar}
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-          height={112}
-          width={92}
-        />
-        <div>
-          <span className="status-pill" data-liquid-hover="chip">{t.hero.dashboard}</span>
-          <strong>{profile.name}</strong>
-          <small>{profile.location}</small>
-        </div>
-      </div>
-
-      <div className="showcase-project">
-        <div className="project-topline">
-          <span>{t.hero.featuredProject}</span>
-          <ShieldCheck size={18} aria-hidden="true" />
-        </div>
-        <h2>{featuredProject.name}</h2>
-        <p>{t.hero.featuredSummary}</p>
-        <div className="mini-stack" aria-label={`${featuredProject.name} technology stack`}>
-          {featuredProject.stack.slice(0, 5).map((item) => (
-            <span data-liquid-hover="chip" key={item}>{item}</span>
-          ))}
-        </div>
-        <div className="showcase-links" aria-label={`${featuredProject.name} links`}>
-          {showcaseLinks.map((link) => {
-            const label = (link.kind && t.projectLinkLabels[link.kind]) || link.label;
-
-            return (
-              <a
-                aria-label={`${label} — ${featuredProject.name}`}
-                data-liquid-hover="control"
-                href={link.url}
-                key={`${link.kind ?? link.label}-${link.url}`}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                {label} <ExternalLink size={14} aria-hidden="true" />
-              </a>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="focus-grid" aria-label="Main engineering focus areas">
-        {t.focusAreas.map((area, index) => {
-          const Icon = focusIcons[index] ?? Code2;
-          return (
-            <div key={area}>
-              <Icon size={18} aria-hidden="true" />
-              <span>{area}</span>
+    <section className="hero" aria-labelledby="hero-title" ref={heroRef}>
+      <div className="hero-stage">
+        <canvas className="hero-canvas" aria-hidden="true" />
+        <div className="hero-intro">
+          <h1 id="hero-title" aria-label={t.hero.headline} key={t.hero.headline}>
+            {t.hero.headline.split(' ').map((word, index) => (
+              <Fragment key={`${word}-${index}`}>
+                <span className="hero-word" aria-hidden="true">{word}</span>{' '}
+              </Fragment>
+            ))}
+          </h1>
+          <div className="hero-under">
+            <div className="hero-who">
+              <strong>{t.hero.title}</strong>
+              <p>{t.hero.description}</p>
+              <p className="hero-status">
+                <span className="status-dot" aria-hidden="true" />
+                {t.hero.status}
+              </p>
             </div>
-          );
-        })}
-      </div>
-    </aside>
-  );
-}
-
-export default function Hero({ featuredProject, t }: { featuredProject: Project; t: TranslationDictionary }) {
-  const heroTechnologies = t.hero.focusLine.split(' · ');
-
-  return (
-    <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-inner">
-        <div className="hero-layout">
-          <div className="hero-copy">
-            <h1 id="hero-title" key={t.hero.headline}>{t.hero.headline}</h1>
-            <p className="hero-title">{t.hero.title}</p>
-            <p className="hero-text">{t.hero.description}</p>
             <div className="hero-actions">
               <AppButton href="#projects">
                 <Rocket size={18} aria-hidden="true" /> {t.actions.viewProjects}
               </AppButton>
-              <HeroCvButton label={t.actions.downloadCv} comingSoonLabel={t.actions.cvComingSoon} />
               <AppButton href={`mailto:${profile.email}`} variant="secondary">
                 <Mail size={18} aria-hidden="true" /> {t.actions.contactMe}
               </AppButton>
-            </div>
-            <div className="hero-footer" aria-label="Profile focus">
-              {heroTechnologies.map((technology) => (
-                <span data-liquid-hover="chip" key={technology}>{technology}</span>
-              ))}
+              <AppButton
+                disabled={!profile.cvUrl}
+                href={profile.cvUrl || undefined}
+                download={Boolean(profile.cvUrl)}
+                title={profile.cvUrl ? undefined : t.actions.cvComingSoon}
+                variant="ghost"
+              >
+                <FileDown size={18} aria-hidden="true" /> {profile.cvUrl ? t.actions.downloadCv : t.actions.cvComingSoon}
+              </AppButton>
             </div>
           </div>
-
-          <HeroShowcase featuredProject={featuredProject} t={t} />
         </div>
+        {t.summary.map((item) => (
+          <div className="hero-beat" key={item.title}>
+            <h2>{item.title}</h2>
+            <p>{item.description}</p>
+          </div>
+        ))}
+        <span className="hero-hint" aria-hidden="true">{t.scrollHint}</span>
       </div>
     </section>
   );
