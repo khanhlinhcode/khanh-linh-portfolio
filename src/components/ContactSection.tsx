@@ -1,4 +1,4 @@
-import { CalendarDays, FileDown, Github, Mail, MapPin, Phone, Radio } from 'lucide-react';
+import { FileDown, Github, Mail, MapPin, Phone, Radio } from 'lucide-react';
 import { profile } from '../data/profile';
 import type { TranslationDictionary } from '../i18n/translations';
 import { AppButton } from './AppButton';
@@ -53,10 +53,6 @@ export default function ContactSection({ t }: { t: TranslationDictionary }) {
           <span>
             <MapPin size={20} aria-hidden="true" />
             <span>{profile.location}</span>
-          </span>
-          <span>
-            <CalendarDays size={20} aria-hidden="true" />
-            <span>{t.contact.graduation}</span>
           </span>
         </div>
         <div className="contact-actions">

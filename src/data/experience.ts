@@ -29,9 +29,7 @@ export const experiences: ExperienceItem[] = [
     mode: 'On-site',
     tech: ['Python', 'OpenCV', 'MediaPipe', 'Raspberry Pi 4', 'ESP32', 'C++', 'PlatformIO', 'MQTT', 'Flutter', 'systemd'],
     bullets: [
-      'Implemented camera processing with OpenCV and MediaPipe Face Landmarker on Raspberry Pi 4, using eye closure, yawning, and head pose as drowsiness indicators.',
-      'Worked on latest-frame processing and ESP32 C++/PlatformIO firmware, integrating MQTT heartbeat/reconnect behavior and buzzer/LED alerts.',
-      'Integrated Flutter monitoring with HTTP APIs and Linux systemd services for device startup and recovery.',
+      'Implemented a drowsiness-detection edge system: camera processing, ESP32 firmware, MQTT, and Flutter monitoring. Technical detail is in Projects.',
     ],
   },
 ];

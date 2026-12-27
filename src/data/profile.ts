@@ -67,14 +67,6 @@ export type AwardItem = {
 
 export const awards: AwardItem[] = [
   {
-    id: 'auto-race-2024',
-    title: '3rd Prize — Auto Race 2024',
-    organizer: 'FPT University Can Tho Campus',
-    team: 'Tracklab',
-    date: 'December 2024',
-    description: 'Applied deep learning in an autonomous-vehicle racing project.',
-  },
-  {
     id: 'ai-olympic-2026',
     title: 'Top 10 — AI Olympic 2026',
     organizer: 'FPT University',

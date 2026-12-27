@@ -463,9 +463,7 @@ export const translations: Record<Language, TranslationDictionary> = {
           role: 'Thực tập sinh kỹ thuật — Computer Vision, Edge AI & IoT',
           mode: 'Làm việc trực tiếp',
           bullets: [
-            'Triển khai xử lý camera bằng OpenCV và MediaPipe Face Landmarker trên Raspberry Pi 4, sử dụng tín hiệu nhắm mắt, ngáp và tư thế đầu để nhận diện dấu hiệu buồn ngủ.',
-            'Xử lý ưu tiên khung hình mới và firmware ESP32 bằng C++/PlatformIO; tích hợp heartbeat, kết nối lại MQTT cùng cảnh báo còi/LED.',
-            'Kết nối Flutter với HTTP API giám sát và triển khai dịch vụ Linux systemd để khởi động, phục hồi hệ thống.',
+            'Triển khai hệ thống nhận diện buồn ngủ trên thiết bị biên: xử lý camera, firmware ESP32, MQTT và giám sát bằng Flutter. Chi tiết kỹ thuật nằm ở mục Dự án.',
           ],
         },
       },
@@ -593,11 +591,6 @@ export const translations: Record<Language, TranslationDictionary> = {
       courseworkLabel: 'Môn học liên quan',
     },
     awards: {
-      'auto-race-2024': {
-        title: 'Giải Ba — Auto Race 2024',
-        date: 'Tháng 12/2024',
-        description: 'Ứng dụng Deep Learning trong dự án đua xe tự hành.',
-      },
       'ai-olympic-2026': {
         title: 'Top 10 — AI Olympic 2026',
         date: '2026',
